@@ -110,29 +110,88 @@ for(let n=0;n<40;n++){const c=document.createElement("i");c.style.cssText="left:
 <p><a id="insta" class="btn" target="_blank" rel="noopener" href="https://instagram.com/moxirjanovv_63">Instagram sahifamiz</a></p>
 <p style="font-size:1.3rem;font-weight:600;color:#ffd43b">Bizning maqsadimiz — maktabimizni butun dunyoga tanitish!</p>
 <p>Muallif: Uchqunbek Moxirjanov</p>
+<p><button id="open">Boshqaruv</button></p>
+<section id="admin" class="c" hidden style="color:var(--ink)">
+<div id="login"><label>Email<input id="em" type="email"></label><label>Parol<input id="pw" type="password"></label><button id="enter">Kirish</button></div>
+<div id="tools" hidden><h3>Rasm yoki video</h3><input id="file" type="file" accept="image/*,video/mp4,video/webm"><label>Izoh<input id="cap"></label><button id="send">Yuklash</button>
+<h3>Yangi e’lon</h3><label>Sarlavha<input id="nt"></label><label>Matn<textarea id="nx" rows="3"></textarea></label><button id="add">E’lon qo‘shish</button> <button id="exit">Chiqish</button></div>
+<p id="msg" role="status"></p></section>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 const hero=document.querySelector(".hero");
 for(let n=0;n<24;n++){const u=document.createElement("u"),z=4+Math.random()*12;u.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+Math.random()*6+"s";hero.append(u)}
-// Fayllarni "media" papkasiga yuklang va nomini shu ro‘yxatga yozing.
-// Masalan: {fayl:"maktab.jpg", izoh:"Maktabimiz"}, {fayl:"bayram.mp4", izoh:"Bayram"}
-const MEDIA=[
-];
+// Shu ikki qatorni o'zingiznikiga almashtiring
+const SUPABASE_URL="https://hdjgyuotltqoemvooxwe.supabase.co";
+const SUPABASE_KEY="sb_publishable_0eWbYP-0BWHJ8_KmGwHFYQ_UFmZ7NYK";
 const $=i=>document.getElementById(i);
+const say=t=>$("msg").textContent=t;
+let db,admin=false,slide;
+if(SUPABASE_URL.startsWith("https://")){db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);start()}
+async function start(){
+const {data}=await db.auth.getSession();admin=!!data.session;panel();load();
+}
+function panel(){$("login").hidden=admin;$("tools").hidden=!admin}
+$("open").onclick=()=>{$("admin").hidden=!$("admin").hidden;if(!db)say("Avval Supabase ma'lumotlarini kodga yozing.");$("admin").scrollIntoView()};
+$("enter").onclick=async()=>{
+if(!db)return;
+const {error}=await db.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+if(error)return say("Email yoki parol noto‘g‘ri.");
+$("pw").value="";admin=true;say("");panel();load();
+};
+$("exit").onclick=async()=>{await db.auth.signOut();admin=false;panel();load()};
+const url=p=>db.storage.from("media").getPublicUrl(p).data.publicUrl;
+function del(n){
+const d=document.createElement("button");d.textContent="O‘chirish";
+d.onclick=async()=>{
+if(!confirm("Rostdan o‘chirilsinmi?"))return;
+const {error}=await db.from("items").delete().eq("id",n.id);
+if(error)return say("O‘chmadi.");
+if(n.path)await db.storage.from("media").remove([n.path]);
+load();
+};
+return d;
+}
+async function load(){
+const {data,error}=await db.from("items").select("*").order("created_at",{ascending:false});
+if(error)return;
+$("news").textContent="";$("gallery").textContent="";
 const pics=[];
-if(MEDIA.length)$("gallery").textContent="";
-for(const m of MEDIA){
-const video=/\.(mp4|webm)$/i.test(m.fayl),src="media/"+encodeURIComponent(m.fayl);
-const f=document.createElement("figure"),v=document.createElement(video?"video":"img"),c=document.createElement("figcaption");
-v.src=src;c.textContent=m.izoh||"";
-if(video){v.controls=true;v.preload="metadata";v.playsInline=true}else{v.alt=m.izoh||"Maktab rasmi";v.loading="lazy";pics.push(src)}
-f.append(v,c);$("gallery").append(f);
+for(const n of data){
+if(n.kind==="news"){
+const el=document.createElement("div"),h=document.createElement("h3"),t=document.createElement("p");
+el.className="c";h.textContent=n.title;t.textContent=n.body;t.className="pre";el.append(h,t);
+if(admin)el.append(del(n));$("news").append(el);
+}else{
+const f=document.createElement("figure"),v=document.createElement(n.video?"video":"img"),c=document.createElement("figcaption");
+v.src=url(n.path);c.textContent=n.title||"";
+if(n.video){v.controls=true;v.preload="metadata";v.playsInline=true}else{v.alt=n.title||"Maktab rasmi";pics.push(v.src)}
+f.append(v,c);if(admin)f.append(del(n));$("gallery").append(f);
 }
-if(pics.length){
-$("school").src=pics[0];$("school").hidden=false;
-let k=0;$("bg").src=pics[0];$("bg").hidden=false;
-setInterval(()=>$("bg").src=pics[++k%pics.length],4000);
 }
+if(!$("news").children.length)$("news").textContent="Hozircha e’lon yo‘q.";
+if(!$("gallery").children.length)$("gallery").textContent="Hozircha rasm va video yo‘q.";
+clearInterval(slide);$("school").hidden=$("bg").hidden=!pics.length;
+if(pics.length){let k=0;$("school").src=$("bg").src=pics[0];slide=setInterval(()=>$("bg").src=pics[++k%pics.length],4000)}
+}
+$("send").onclick=async()=>{
+const file=$("file").files[0];
+if(!file)return say("Avval fayl tanlang.");
+say("Yuklanmoqda…");
+const path=Date.now()+"."+file.name.split(".").pop().toLowerCase();
+const up=await db.storage.from("media").upload(path,file);
+if(up.error)return say("Yuklanmadi: "+up.error.message);
+const {error}=await db.from("items").insert({kind:"media",path,title:$("cap").value.trim(),video:file.type.startsWith("video/")});
+if(error)return say("Saqlanmadi: "+error.message);
+$("file").value=$("cap").value="";say("Qo‘shildi.");load();
+};
+$("add").onclick=async()=>{
+const title=$("nt").value.trim();
+if(!title)return say("Sarlavhani yozing.");
+const {error}=await db.from("items").insert({kind:"news",title,body:$("nx").value.trim()});
+if(error)return say("Saqlanmadi: "+error.message);
+$("nt").value=$("nx").value="";say("E’lon qo‘shildi.");load();
+};
 </script>
 </body>
 </html>
