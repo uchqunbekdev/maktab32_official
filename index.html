@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>32-sonli maktab, Mamay qishlog‘i</title>
+<meta name="claude:search" content="Maktab sayti: maktab haqida ma’lumot, rasm va video galereyasi, e’lonlar, aloqa va admin panel. Ko‘k va sariq rangli, telefonga mos.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9ff;--ink:#14205c;--card:#fff;--line:#cfd8f5;--blue:#2f4bdb;--sun:#ffd43b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1433;--ink:#eef1ff;--card:#172050;--line:#2e3a78;--blue:#8da0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1433;--ink:#eef1ff;--card:#172050;--line:#2e3a78;--blue:#8da0ff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif}
+.w{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:18px}
+nav a{color:inherit;text-decoration:none;margin-right:16px}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.08;margin:56px 0 16px;max-width:13em}
+h2{font-size:1.8rem;margin:72px 0 20px}
+.btn{display:inline-block;background:var(--sun);color:#14205c;padding:13px 24px;border-radius:8px;font-weight:600;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.c h3{margin:0 0 6px}.c p{margin:0 0 10px}
+.price{font-weight:800;color:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);min-width:480px}
+td,th{border:1px solid var(--line);padding:10px 14px;text-align:left}
+footer{margin-top:72px;background:#14205c;color:#fff;padding:40px 0}
+footer h2{margin:0 0 8px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,textarea{font:inherit;width:100%;padding:10px;margin:4px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pre{white-space:pre-line}
+.hero{position:relative;overflow:hidden;background:#2f4bdb;color:#fff;border-radius:24px;padding:48px 28px;margin-top:20px}
+.hero h1{margin:0 0 12px;position:relative}.hero p{position:relative;margin:0 0 24px}
+.hero::after{content:"32";position:absolute;right:-10px;bottom:-60px;font:800 230px/1 Onest,sans-serif;color:#ffd43b;opacity:.35}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img,figure video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0e1433}
+figcaption{padding:10px 14px}figure button{margin:0 14px 12px}
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#14205c;color:#fff;pointer-events:none;animation:out .9s 2.8s cubic-bezier(.7,0,.3,1) forwards;overflow:hidden}
+#intro::before,#intro::after{content:"";position:absolute;width:220px;height:220px;border:4px solid #ffd43b;border-radius:50%;animation:ring 1.6s ease-out infinite}
+#intro::after{animation-delay:.6s;border-color:#8da0ff}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(4);opacity:0}}
+#intro span{animation:rise .8s .6s both}
+#intro em{width:200px;height:6px;margin-top:20px;border-radius:3px;background:#ffd43b;transform-origin:left;animation:load 2.6s both}
+@keyframes load{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+#intro i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.hero h1{animation:rise 1s 3s both}.hero p{animation:rise 1s 3.2s both}.hero .btn{position:relative;animation:rise 1s 3.4s both}
+.hero::after{animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-30px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.hero *,.hero::after{animation:none!important}}
+#intro b{font-size:7rem;line-height:1;color:#ffd43b;animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+#intro span{font-size:1.4rem}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+@keyframes out{to{transform:translateY(-100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+.hero{background:linear-gradient(120deg,#2f4bdb,#7b2ff7,#0f8fd6,#2f4bdb);background-size:300% 300%;animation:flow 9s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+.hero u{position:absolute;bottom:-20px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;animation:bubble 6s linear infinite}
+@keyframes bubble{20%{opacity:.7}to{transform:translateY(-420px);opacity:0}}
+.hero::before{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{60%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.hero,.hero u,.hero::before{animation:none!important}}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;pointer-events:none}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+#strip img,#strip svg{width:100%;height:160px;object-fit:cover;border-radius:14px}
+#bg2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;pointer-events:none}
+#bg2:not([hidden])~#bg{display:none}
+#school{width:100%;max-height:440px;object-fit:cover;border-radius:18px;margin-top:12px;display:block}
+#school[hidden]{display:none}
+#school:not([hidden])~#strip svg{display:none}
+body{font-size:20px}
+.w{max-width:1400px}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:64px 5vw}
+.hero h1{font-size:clamp(2.6rem,8vw,6.5rem)}
+.hero p{font-size:1.4em}
+h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.btn{font-size:1.2em;padding:18px 34px}
+#gallery{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+#school{max-height:80vh}
+#strip img,#strip svg{height:clamp(220px,32vw,420px)}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><b>32</b><span>Xush kelibsiz!</span><em></em></div>
+<script>
+for(let n=0;n<40;n++){const c=document.createElement("i");c.style.cssText="left:"+Math.random()*100+"%;background:"+["#ffd43b","#8da0ff","#fff","#ff7aa2"][n%4]+";animation-delay:"+Math.random()*1.2+"s";document.getElementById("intro").append(c)}
+</script>
+<nav class="w"><strong>32-sonli maktab</strong><div><a href="#haqida">Maktab haqida</a><a href="#elonlar">E’lonlar <b id="badge" style="background:#ffd43b;color:#14205c;border-radius:9px;padding:0 7px" hidden></b></a><a href="#galereya">Galereya</a><a href="#aloqa">Aloqa</a></div></nav>
+<main class="w">
+<div class="hero"><img id="bg2" alt="" hidden><img id="bg" alt="" hidden><h1>Mamay qishlog‘idagi 32-sonli maktab</h1>
+<p>Namangan viloyati, Yangiqo‘rg‘on tumani</p><a class="btn" href="#galereya">Maktab hayotini ko‘rish</a></div>
+<img id="school" alt="32-sonli maktab" hidden>
+<div id="strip"><svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Maktab chizmasi"><rect width="400" height="160" fill="#bfe3ff"/><circle cx="345" cy="35" r="18" fill="#ffd43b"/><rect y="135" width="400" height="25" fill="#5cbf6a"/><rect x="100" y="70" width="200" height="70" fill="#fff3d6"/><path d="M90 72L200 25L310 72Z" fill="#d9534f"/><rect x="185" y="100" width="30" height="40" fill="#14205c"/><path d="M118 88h22v22h-22zM152 88h22v22h-22zM226 88h22v22h-22zM260 88h22v22h-22z" fill="#2f4bdb"/><text x="200" y="66" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">32</text></svg></div>
+<h2 id="haqida">Maktab haqida</h2>
+<p id="about" class="pre">32-sonli umumiy o‘rta ta’lim maktabi Mamay qishlog‘ida joylashgan.</p>
+<h2 id="galereya">Galereya</h2>
+<div id="gallery"><p>Hozircha rasm va video yo‘q.</p></div>
+<h2 id="elonlar">E’lonlar</h2>
+<div id="news" class="grid"><p>Hozircha e’lon yo‘q.</p></div>
+</main>
+<footer id="aloqa"><div class="w"><h2>Aloqa</h2>
+<p>Manzil: Namangan viloyati, Yangiqo‘rg‘on tumani, Mamay qishlog‘i, 32-sonli maktab<br>Telefon: <span id="phone">kiritilmagan</span><br>Ish vaqti: <span id="hours">kiritilmagan</span></p>
+<p><a id="insta" class="btn" target="_blank" rel="noopener" href="https://instagram.com/moxirjanovv_63">Instagram sahifamiz</a></p>
+<p style="font-size:1.3rem;font-weight:600;color:#ffd43b">Bizning maqsadimiz — maktabimizni butun dunyoga tanitish!</p>
+<p>Muallif: Uchqunbek Moxirjanov</p>
+</div></footer>
+<script>
+const hero=document.querySelector(".hero");
+for(let n=0;n<24;n++){const u=document.createElement("u"),z=4+Math.random()*12;u.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+Math.random()*6+"s";hero.append(u)}
+// Fayllarni "media" papkasiga yuklang va nomini shu ro‘yxatga yozing.
+// Masalan: {fayl:"maktab.jpg", izoh:"Maktabimiz"}, {fayl:"bayram.mp4", izoh:"Bayram"}
+const MEDIA=[
+];
+const $=i=>document.getElementById(i);
+const pics=[];
+if(MEDIA.length)$("gallery").textContent="";
+for(const m of MEDIA){
+const video=/\.(mp4|webm)$/i.test(m.fayl),src="media/"+encodeURIComponent(m.fayl);
+const f=document.createElement("figure"),v=document.createElement(video?"video":"img"),c=document.createElement("figcaption");
+v.src=src;c.textContent=m.izoh||"";
+if(video){v.controls=true;v.preload="metadata";v.playsInline=true}else{v.alt=m.izoh||"Maktab rasmi";v.loading="lazy";pics.push(src)}
+f.append(v,c);$("gallery").append(f);
+}
+if(pics.length){
+$("school").src=pics[0];$("school").hidden=false;
+let k=0;$("bg").src=pics[0];$("bg").hidden=false;
+setInterval(()=>$("bg").src=pics[++k%pics.length],4000);
+}
+</script>
+</body>
+</html>
