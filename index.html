@@ -7,17 +7,18 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1f2937;
-      --text: #f9fafb;
-      --muted: #9ca3af;
+      --bg: #070b16;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --accent: #10b981;
+      --violet: #8b5cf6;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
-      --radius: 16px;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 22px;
     }
 
     * {
@@ -32,21 +33,144 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kirish Splash / Intro Effektlari */
+    #introSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.28), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.28), transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.24), transparent 45%),
+                  #050811;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    }
+
+    #introSplash.hide {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-ring {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.45);
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    .intro-ring:nth-child(2) {
+      animation-delay: 0.55s;
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+
+    .intro-core {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      animation: introPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .intro-emblem {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--primary), var(--violet), var(--accent));
+      background-size: 200% 200%;
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 45px rgba(59, 130, 246, 0.6);
+      animation: gradientShift 2.5s infinite linear;
+    }
+
+    .intro-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #fff, #93c5fd, #c4b5fd, #6ee7b7);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 3s infinite linear;
+    }
+
+    .intro-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    @keyframes introPop {
+      0% { opacity: 0; transform: translateY(24px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Fon Aurora Effektlari */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%);
+      animation: auroraFloat 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraFloat {
+      0% { filter: hue-rotate(0deg) scale(1); }
+      100% { filter: hue-rotate(25deg) scale(1.04); }
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 22, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1180px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 18px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,64 +180,67 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       letter-spacing: -0.02em;
     }
 
     .logo-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--violet), var(--accent));
       display: grid;
       place-items: center;
       font-weight: 900;
+      font-size: 1.15rem;
       color: #fff;
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
     }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
       font-weight: 600;
-      transition: 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--violet));
       color: #fff;
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.3);
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
-      background: var(--surface-2);
+      background: rgba(30, 41, 59, 0.85);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
     .btn-outline:hover {
       border-color: var(--primary);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 7px 14px;
+      font-size: 0.85rem;
     }
 
     .btn-danger:hover {
@@ -122,32 +249,33 @@
     }
 
     .hero {
-      max-width: 1180px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 56px 20px 36px;
+      padding: 64px 24px 36px;
       text-align: center;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-      background: linear-gradient(to right, #fff, #93c5fd);
+      font-size: clamp(2.3rem, 4.8vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #c4b5fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
     }
 
     main {
-      max-width: 1180px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 24px 24px 96px;
     }
 
     .toolbar {
@@ -155,64 +283,77 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
     .filter-group {
       display: flex;
       gap: 8px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 7px;
+      border-radius: 14px;
       border: 1px solid var(--border);
     }
 
     .filter-btn {
       background: transparent;
       color: var(--muted);
-      padding: 8px 14px;
+      padding: 9px 16px;
     }
 
     .filter-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--violet));
       color: #fff;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
     }
 
     .status-pill {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--accent);
       background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 6px 12px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 8px 16px;
       border-radius: 999px;
     }
 
+    /* Katta Media Kartalar */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+      gap: 30px;
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
     }
 
     .media-card {
-      background: var(--surface);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .media-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 24px 55px rgba(59, 130, 246, 0.22);
     }
 
     .media-wrapper {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #030712;
+      aspect-ratio: 16 / 10;
+      min-height: 310px;
+      background: #020617;
       position: relative;
       overflow: hidden;
     }
@@ -226,32 +367,33 @@
     }
 
     .media-body {
-      padding: 18px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       flex: 1;
     }
 
     .media-badge {
       align-self: flex-start;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(59, 130, 246, 0.16);
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.18);
       color: #93c5fd;
     }
 
     .media-title {
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-size: 1.32rem;
+      font-weight: 800;
     }
 
     .media-desc {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 1rem;
       flex: 1;
     }
 
@@ -259,10 +401,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -270,8 +412,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
       display: none;
       place-items: center;
       z-index: 100;
@@ -280,17 +422,24 @@
 
     .modal-backdrop.open {
       display: grid;
+      animation: modalFade 0.25s ease;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       width: 100%;
-      max-width: 500px;
-      padding: 24px;
+      max-width: 520px;
+      padding: 26px;
       max-height: 92vh;
       overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal-header {
@@ -306,7 +455,7 @@
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -317,20 +466,20 @@
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 11px 14px;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .form-group textarea {
-      min-height: 80px;
+      min-height: 84px;
       resize: vertical;
     }
 
     .upload-progress {
-      margin-top: 10px;
-      font-size: 0.88rem;
+      margin-top: 12px;
+      font-size: 0.92rem;
       color: #93c5fd;
       display: none;
     }
@@ -338,7 +487,7 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
+      padding: 56px 24px;
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px dashed var(--border);
@@ -347,6 +496,18 @@
   </style>
 </head>
 <body>
+  <div id="introSplash">
+    <div class="intro-ring"></div>
+    <div class="intro-ring"></div>
+    <div class="intro-core">
+      <div class="intro-emblem">32</div>
+      <div class="intro-title">32-MAKTAB PORTALI</div>
+      <div class="intro-sub">Media &amp; Yangiliklar Markazi</div>
+    </div>
+  </div>
+
+  <div class="aurora-bg"></div>
+
   <header>
     <div class="nav-container">
       <div class="logo">
@@ -359,13 +520,13 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero reveal-item">
     <h1>32-Maktab Hayoti va Media Galereyasi</h1>
     <p>Maktabimizdagi tadbirlar, ochiq darslar, yutuqlar va muhim lahzalar barcha o‘quvchilar hamda ota-onalar uchun yagona platformada.</p>
   </section>
 
   <main id="galereya">
-    <div class="toolbar">
+    <div class="toolbar reveal-item">
       <div class="filter-group">
         <button class="filter-btn active" data-filter="all">Barchasi</button>
         <button class="filter-btn" data-filter="video">Videolar</button>
@@ -377,7 +538,6 @@
     <div class="gallery-grid" id="galleryGrid"></div>
   </main>
 
-  <!-- Admin Panel Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <div class="modal-header">
@@ -462,6 +622,30 @@
     const uploadProgress = document.getElementById("uploadProgress");
     const submitMediaBtn = document.getElementById("submitMediaBtn");
 
+    function runEntranceEffects() {
+      const splash = document.getElementById("introSplash");
+      setTimeout(() => {
+        if (splash) splash.classList.add("hide");
+      }, 1150);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document.querySelectorAll(".reveal-item").forEach((el, idx) => {
+        el.style.transitionDelay = `${Math.min(idx * 70, 350)}ms`;
+        observer.observe(el);
+      });
+    }
+
     function getEmbeddedItems() {
       try {
         return JSON.parse(document.getElementById("embedded-data").textContent.trim());
@@ -500,7 +684,7 @@
       }
 
       galleryGrid.innerHTML = filtered
-        .map((item) => {
+        .map((item, i) => {
           const mediaTag =
             item.type === "video"
               ? `<video src="${item.src}" controls playsinline preload="metadata"></video>`
@@ -512,7 +696,7 @@
               : "";
 
           return `
-            <article class="media-card">
+            <article class="media-card reveal-item" style="transition-delay: ${Math.min(i * 80, 360)}ms">
               <div class="media-wrapper">${mediaTag}</div>
               <div class="media-body">
                 <span class="media-badge">${item.type === "video" ? "Video" : "Rasm"}</span>
@@ -527,6 +711,8 @@
           `;
         })
         .join("");
+
+      runEntranceEffects();
     }
 
     window.deleteMediaItem = async function (id, encodedSrc) {
@@ -548,7 +734,6 @@
       }
     };
 
-    // Filtr tugmalari
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -558,7 +743,6 @@
       });
     });
 
-    // Admin Modal boshqaruvi
     function syncAdminUI() {
       if (isAdmin) {
         loginSection.style.display = "none";
@@ -649,6 +833,7 @@
       }
     });
 
+    runEntranceEffects();
     loadMediaItems();
   </script>
 </body>
