@@ -1,840 +1,421 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>32-Maktab | Rasmiy Veb-Sayt va Media Portal</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>32-Maktab | Xush kelibsiz — 2027-yil muborak!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #070b16;
-      --surface: #0f172a;
-      --surface-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #10b981;
-      --violet: #8b5cf6;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.12);
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #050816;
+      color: #f8fafc;
       overflow-x: hidden;
     }
 
-    /* Kirish Splash / Intro Effektlari */
-    #introSplash {
+    /* Jonli Aurora fon */
+    .aurora-bg {
       position: fixed;
       inset: 0;
-      z-index: 999;
-      background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.28), transparent 45%),
-                  radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.28), transparent 45%),
-                  radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.24), transparent 45%),
-                  #050811;
-      display: grid;
-      place-items: center;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      z-index: -2;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #050816 72%);
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(115px);
+      opacity: 0.45;
+      animation: floatAurora 16s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 680px;
+      height: 680px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      top: -160px;
+      left: -130px;
+    }
+    .blob-2 {
+      width: 620px;
+      height: 620px;
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      bottom: -160px;
+      right: -120px;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 520px;
+      height: 520px;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      top: 35%;
+      left: 35%;
+      opacity: 0.25;
+      animation-delay: -9s;
     }
 
-    #introSplash.hide {
+    @keyframes floatAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(65px, -40px) scale(1.12); }
+      100% { transform: translate(-45px, 50px) scale(0.95); }
+    }
+
+    /* Kirish ekrani */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #0f172a 0%, #030712 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    #intro-overlay.hidden-intro {
       opacity: 0;
-      transform: scale(1.08);
       visibility: hidden;
       pointer-events: none;
     }
 
-    .intro-ring {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 2px solid rgba(59, 130, 246, 0.45);
-      animation: pulseRing 2.2s infinite ease-out;
-    }
-
-    .intro-ring:nth-child(2) {
-      animation-delay: 0.55s;
-      border-color: rgba(139, 92, 246, 0.45);
-    }
-
-    .intro-core {
-      position: relative;
-      text-align: center;
-      z-index: 2;
-      animation: introPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .intro-emblem {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 16px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, var(--primary), var(--violet), var(--accent));
-      background-size: 200% 200%;
-      display: grid;
-      place-items: center;
-      font-size: 2.1rem;
-      font-weight: 900;
-      color: #fff;
-      box-shadow: 0 0 45px rgba(59, 130, 246, 0.6);
-      animation: gradientShift 2.5s infinite linear;
-    }
-
-    .intro-title {
-      font-size: 2rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      background: linear-gradient(90deg, #fff, #93c5fd, #c4b5fd, #6ee7b7);
-      background-size: 200% auto;
+    .intro-glow-text {
+      background: linear-gradient(90deg, #fde047, #ffffff, #38bdf8, #fde047);
+      background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: gradientShift 3s infinite linear;
+      animation: shineText 4s linear infinite;
+    }
+    @keyframes shineText {
+      to { background-position: 250% center; }
     }
 
-    .intro-sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 6px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    /* Kattalashtirilgan shisha kartalar */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      transition: all 0.35s ease;
     }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.75); opacity: 0.9; }
-      100% { transform: scale(1.85); opacity: 0; }
-    }
-
-    @keyframes introPop {
-      0% { opacity: 0; transform: translateY(24px) scale(0.85); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Fon Aurora Effektlari */
-    .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(59, 130, 246, 0.16), transparent 40%),
-        radial-gradient(circle at 88% 20%, rgba(139, 92, 246, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%);
-      animation: auroraFloat 10s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraFloat {
-      0% { filter: hue-rotate(0deg) scale(1); }
-      100% { filter: hue-rotate(25deg) scale(1.04); }
-    }
-
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(28px) scale(0.98);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal-item.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 11, 22, 0.82);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-    }
-
-    .logo-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--violet), var(--accent));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.15rem;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--violet));
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.3);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: rgba(30, 41, 59, 0.85);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--primary);
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 7px 14px;
-      font-size: 0.85rem;
-    }
-
-    .btn-danger:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .hero {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 64px 24px 36px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.3rem, 4.8vw, 4rem);
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #c4b5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: 1.15rem;
-    }
-
-    main {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 24px 24px 96px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.9);
-      padding: 7px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .filter-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 16px;
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--violet));
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
-    }
-
-    .status-pill {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 8px 16px;
-      border-radius: 999px;
-    }
-
-    /* Katta Media Kartalar */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
-      gap: 30px;
-    }
-
-    @media (max-width: 640px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-    }
-
-    .media-card {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .media-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: rgba(139, 92, 246, 0.55);
-      box-shadow: 0 24px 55px rgba(59, 130, 246, 0.22);
-    }
-
-    .media-wrapper {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      min-height: 310px;
-      background: #020617;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .media-wrapper video,
-    .media-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .media-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .media-badge {
-      align-self: flex-start;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 8px;
-      background: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
-    }
-
-    .media-title {
-      font-size: 1.32rem;
-      font-weight: 800;
-    }
-
-    .media-desc {
-      color: var(--muted);
-      font-size: 1rem;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Admin Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(10px);
-      display: none;
-      place-items: center;
-      z-index: 100;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: grid;
-      animation: modalFade 0.25s ease;
-    }
-
-    @keyframes modalFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      width: 100%;
-      max-width: 520px;
-      padding: 26px;
-      max-height: 92vh;
-      overflow-y: auto;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--text);
-      font-size: 0.96rem;
-    }
-
-    .form-group textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
-
-    .upload-progress {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      color: #93c5fd;
-      display: none;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 56px 24px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
-      color: var(--muted);
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-6px);
     }
   </style>
 </head>
-<body>
-  <div id="introSplash">
-    <div class="intro-ring"></div>
-    <div class="intro-ring"></div>
-    <div class="intro-core">
-      <div class="intro-emblem">32</div>
-      <div class="intro-title">32-MAKTAB PORTALI</div>
-      <div class="intro-sub">Media &amp; Yangiliklar Markazi</div>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Aurora fon -->
+  <div class="aurora-bg">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- Qor yog'ishi kanvasi -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- KIRISH EKRANI (Xush kelibsiz + Ikki yondan salyut + 2027-yil tabrigi) -->
+  <div id="intro-overlay">
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none"></canvas>
+    <div class="relative z-20 text-center px-6 max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-lg md:text-xl font-bold mb-6 animate-bounce">
+        🎆 Bayramona tabrik 🎆
+      </div>
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight intro-glow-text leading-tight mb-5">
+        XUSH KELIBSIZ!
+      </h1>
+      <p class="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-5 drop-shadow-lg">
+        Kirib kelayotgan <span class="text-amber-300">2027-yil</span> muborak bo‘lsin!
+      </p>
+      <p class="text-xl sm:text-2xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+        32-maktabning yangilangan media va yangiliklar sahifasiga marhamat!
+      </p>
+      <button onclick="enterSite()" class="px-11 py-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xl md:text-2xl shadow-2xl shadow-sky-500/30 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+        Saytga kirish →
+      </button>
     </div>
   </div>
 
-  <div class="aurora-bg"></div>
+  <!-- YUQORI MENYU (Kattalashtirilgan) -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/75 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-2xl font-extrabold text-white shadow-lg">
+          32
+        </div>
+        <div>
+          <span class="text-2xl md:text-3xl font-extrabold tracking-tight text-white block">32-Maktab</span>
+          <span class="text-sm md:text-base text-sky-300 font-semibold">2027-yil muborak bo‘lsin! ❄️</span>
+        </div>
+      </div>
 
-  <header>
-    <div class="nav-container">
-      <div class="logo">
-        <div class="logo-badge">32</div>
-        <span>32-Maktab Rasmiy Portali</span>
-      </div>
-      <div class="nav-actions">
-        <button class="btn-outline" id="openAdminBtn">Admin Panel</button>
-      </div>
+      <nav class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <a href="#media-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base md:text-lg transition">
+          🎬 Videolar
+        </a>
+        <button id="snow-toggle" onclick="toggleSnow()" class="px-5 py-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-bold text-base md:text-lg transition cursor-pointer">
+          ❄️ Qor: Yoniq
+        </button>
+        <button onclick="replayIntro()" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold text-base md:text-lg transition cursor-pointer">
+          🎆 Salyut
+        </button>
+      </nav>
     </div>
   </header>
 
-  <section class="hero reveal-item">
-    <h1>32-Maktab Hayoti va Media Galereyasi</h1>
-    <p>Maktabimizdagi tadbirlar, ochiq darslar, yutuqlar va muhim lahzalar barcha o‘quvchilar hamda ota-onalar uchun yagona platformada.</p>
-  </section>
-
-  <main id="galereya">
-    <div class="toolbar reveal-item">
-      <div class="filter-group">
-        <button class="filter-btn active" data-filter="all">Barchasi</button>
-        <button class="filter-btn" data-filter="video">Videolar</button>
-        <button class="filter-btn" data-filter="image">Rasmlar</button>
+  <!-- ASOSIY SAHIFA (Kattalashtirilgan) -->
+  <main class="relative z-20 max-w-7xl mx-auto px-6 pt-12 pb-24">
+    <section class="glass-card rounded-3xl p-8 sm:p-14 mb-16 text-center">
+      <div class="inline-block px-5 py-2 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-base md:text-lg font-bold mb-6">
+        ✨ Kirib kelayotgan 2027-yil muborak bo‘lsin!
       </div>
-      <span class="status-pill" id="cloudStatus">Bulut bazasi ulangan</span>
-    </div>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+        32-Maktab — <span class="text-sky-400">Yorqin lahzalar</span> va yangi yutuqlar
+      </h2>
+      <p class="text-xl sm:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
+        Maktab hayotidagi eng chiroyli lavhalar, bayram tabriklari va qiziqarli videolarni katta ekranda tomosha qiling.
+      </p>
 
-    <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="text-4xl md:text-5xl font-extrabold text-sky-400 mb-2">1 200+</div>
+          <div class="text-lg sm:text-xl text-slate-300 font-medium">O‘quvchilar</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="text-4xl md:text-5xl font-extrabold text-amber-300 mb-2">2027</div>
+          <div class="text-lg sm:text-xl text-slate-300 font-medium">Yangi yil muborak!</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="text-4xl md:text-5xl font-extrabold text-emerald-400 mb-2">HD</div>
+          <div class="text-lg sm:text-xl text-slate-300 font-medium">Video lavhalar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO VA MEDIA KARTALAR (Katta formatda) -->
+    <section id="media-section">
+      <div class="mb-10">
+        <h3 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3">
+          Video va Fotolavhalar
+        </h3>
+        <p class="text-lg sm:text-xl text-slate-300">
+          O‘quvchilar tomonidan tayyorlangan videolar va lavhalar
+        </p>
+      </div>
+
+      <div id="media-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-10"></div>
+    </section>
   </main>
 
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Admin Panel — Media Yuklash</h3>
-        <button class="btn-outline" id="closeAdminBtn">Yopish</button>
-      </div>
-
-      <div id="loginSection">
-        <div class="form-group">
-          <label for="adminPassInput">Admin parolni kiriting (standart: 3232)</label>
-          <input type="password" id="adminPassInput" placeholder="Parol..." />
-        </div>
-        <button class="btn-primary" style="width: 100%;" id="loginBtn">Kirish</button>
-      </div>
-
-      <form id="uploadForm" style="display: none;">
-        <div class="form-group">
-          <label for="mediaType">Media turi</label>
-          <select id="mediaType">
-            <option value="video">Video (.mp4, .webm)</option>
-            <option value="image">Rasm (.jpg, .png, .webp)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="mediaTitle">Sarlavha</label>
-          <input type="text" id="mediaTitle" required placeholder="Masalan: Navro‘z bayrami tadbiri" />
-        </div>
-
-        <div class="form-group">
-          <label for="mediaDesc">Qisqa izoh</label>
-          <textarea id="mediaDesc" required placeholder="Tadbir haqida qisqacha ma'lumot..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="mediaFile">Telefon yoki kompyuterdan fayl tanlang (50 MB gacha)</label>
-          <input type="file" id="mediaFile" accept="video/*,image/*" />
-        </div>
-
-        <div class="form-group">
-          <label for="mediaUrl">Yoki tayyor HTTPS havola kiriting (ixtiyoriy)</label>
-          <input type="url" id="mediaUrl" placeholder="https://..." />
-        </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%;" id="submitMediaBtn">
-          Barchaga ko‘rinadigan qilib joylash
-        </button>
-        <div class="upload-progress" id="uploadProgress">Yuklanmoqda, iltimos kuting...</div>
-      </form>
-    </div>
-  </div>
-
-  <script id="embedded-data" type="application/json">
-    [
-      {
-        "id": "school-24fps",
-        "type": "video",
-        "title": "32-Maktab Media Lavha",
-        "desc": "Maktab hayotidan maxsus videolavha.",
-        "src": "24fps.mp4",
-        "created_at": "2026-01-01T00:00:00Z"
-      }
-    ]
-  </script>
+  <!-- FOOTER -->
+  <footer class="relative z-20 border-t border-white/10 bg-slate-950/80 py-10 text-center px-6">
+    <p class="text-xl sm:text-2xl font-bold text-white mb-2">
+      32-Maktab • Kirib kelayotgan 2027-yil muborak bo‘lsin! 🎄🎆
+    </p>
+    <p class="text-base sm:text-lg text-slate-400">
+      Barcha yangiliklar va lavhalar bir joyda
+    </p>
+  </footer>
 
   <script>
-    const SUPABASE_URL = "https://npwfuqbiaymphxobxfui.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_Gb0w6vx0HgY4TUtSPVHFdw_LNR2ilFX";
-    const ADMIN_PASSWORD = "3232";
+    // =========================================================
+    // SIZ YUBORGAN VIDEO, SARLAVHA VA IZOHLAR SHU YERGA QO'SHILDI
+    // =========================================================
+    const PRELOADED_MEDIA = [
+      {
+        type: "video",
+        title: '8-"B" sinf: Orol dengizining qurishi',
+        desc: 'O‘quvchilar ishtirokida Orol dengizining qurishi, ekologik oqibatlar hamda tabiat va suvni asrashga bag‘ishlangan videolavha. "Orolga bir daqiqa, tabiatga bir umr."',
+        src: "video_1.mp4"
+      }
+    ];
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    function renderMedia() {
+      const grid = document.getElementById("media-grid");
+      grid.innerHTML = "";
 
-    let allItems = [];
-    let currentFilter = "all";
-    let isAdmin = sessionStorage.getItem("maktab32_admin") === "1";
+      PRELOADED_MEDIA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "glass-card rounded-3xl overflow-hidden flex flex-col";
 
-    const galleryGrid = document.getElementById("galleryGrid");
-    const cloudStatus = document.getElementById("cloudStatus");
-    const adminModal = document.getElementById("adminModal");
-    const loginSection = document.getElementById("loginSection");
-    const uploadForm = document.getElementById("uploadForm");
-    const uploadProgress = document.getElementById("uploadProgress");
-    const submitMediaBtn = document.getElementById("submitMediaBtn");
+        const mediaHtml = item.src
+          ? (item.type === "image"
+              ? `<img src="${item.src}" alt="${item.title}" class="w-full h-80 sm:h-96 object-cover" />`
+              : `<video controls playsinline preload="metadata" class="w-full h-80 sm:h-96 object-cover bg-black">
+                   <source src="${item.src}" type="video/mp4">
+                   Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+                 </video>`)
+          : `<div class="w-full h-80 sm:h-96 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center p-8 text-center border-b border-white/10">
+               <span class="text-6xl mb-4">🎬</span>
+               <p class="text-2xl font-bold text-sky-300">Video qo‘shilishga tayyor</p>
+               <p class="text-lg text-slate-400 mt-2">Video fayl yoki havola yuborishingiz bilan ko‘rinadi</p>
+             </div>`;
 
-    function runEntranceEffects() {
-      const splash = document.getElementById("introSplash");
-      setTimeout(() => {
-        if (splash) splash.classList.add("hide");
-      }, 1150);
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-
-      document.querySelectorAll(".reveal-item").forEach((el, idx) => {
-        el.style.transitionDelay = `${Math.min(idx * 70, 350)}ms`;
-        observer.observe(el);
+        card.innerHTML = `
+          ${mediaHtml}
+          <div class="p-8 sm:p-10 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-4 py-1.5 rounded-full bg-sky-500/20 text-sky-300 text-sm sm:text-base font-bold mb-4">
+                ${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}
+              </span>
+              <h4 class="text-2xl sm:text-3xl font-extrabold text-white mb-4 leading-snug">
+                ${item.title}
+              </h4>
+              <p class="text-lg sm:text-xl text-slate-300 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
       });
     }
 
-    function getEmbeddedItems() {
-      try {
-        return JSON.parse(document.getElementById("embedded-data").textContent.trim());
-      } catch {
-        return [];
-      }
+    renderMedia();
+
+    // =========================================================
+    // QOR YOG'ISHI EFFEKTI
+    // =========================================================
+    const snowCanvas = document.getElementById("snow-canvas");
+    const sCtx = snowCanvas.getContext("2d");
+    let snowEnabled = true;
+    let snowflakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 115; i++) {
+      snowflakes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 3.5 + 1.2,
+        d: Math.random() * 1.4 + 0.5,
+        drift: Math.random() * 0.8 - 0.4
+      });
     }
 
-    async function loadMediaItems() {
-      const localDefaults = getEmbeddedItems();
-      try {
-        const { data, error } = await sb
-          .from("media_items")
-          .select("*")
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-        allItems = [...(data || []), ...localDefaults];
-        cloudStatus.textContent = "Barchaga ochiq bulut ulangan";
-      } catch (err) {
-        console.error("Supabase o‘qish xatosi:", err);
-        allItems = localDefaults;
-        cloudStatus.textContent = "Lokal rejim";
-      }
-      renderGallery();
-    }
-
-    function renderGallery() {
-      const filtered = allItems.filter((item) =>
-        currentFilter === "all" ? true : item.type === currentFilter
-      );
-
-      if (!filtered.length) {
-        galleryGrid.innerHTML = `<div class="empty-state">Hozircha bu bo‘limda media fayllar yo‘q.</div>`;
-        return;
-      }
-
-      galleryGrid.innerHTML = filtered
-        .map((item, i) => {
-          const mediaTag =
-            item.type === "video"
-              ? `<video src="${item.src}" controls playsinline preload="metadata"></video>`
-              : `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
-
-          const deleteBtn =
-            isAdmin && item.id !== "school-24fps"
-              ? `<button class="btn-danger" onclick="deleteMediaItem('${item.id}', '${encodeURIComponent(item.src)}')">O‘chirish</button>`
-              : "";
-
-          return `
-            <article class="media-card reveal-item" style="transition-delay: ${Math.min(i * 80, 360)}ms">
-              <div class="media-wrapper">${mediaTag}</div>
-              <div class="media-body">
-                <span class="media-badge">${item.type === "video" ? "Video" : "Rasm"}</span>
-                <h3 class="media-title">${item.title}</h3>
-                <p class="media-desc">${item.desc}</p>
-                <div class="card-footer">
-                  <span>32-Maktab</span>
-                  ${deleteBtn}
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      runEntranceEffects();
-    }
-
-    window.deleteMediaItem = async function (id, encodedSrc) {
-      if (!confirm("Ushbu faylni barcha foydalanuvchilar uchun o‘chirmoqchimisiz?")) return;
-      try {
-        const src = decodeURIComponent(encodedSrc);
-        const marker = "/storage/v1/object/public/media/";
-        if (src.includes(marker)) {
-          const filePath = src.split(marker)[1];
-          if (filePath) {
-            await sb.storage.from("media").remove([filePath]);
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (snowEnabled) {
+        sCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        sCtx.beginPath();
+        for (const f of snowflakes) {
+          sCtx.moveTo(f.x, f.y);
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += f.drift;
+          if (f.y > snowCanvas.height) {
+            f.y = -5;
+            f.x = Math.random() * snowCanvas.width;
           }
         }
-        const { error } = await sb.from("media_items").delete().eq("id", id);
-        if (error) throw error;
-        await loadMediaItems();
-      } catch (err) {
-        alert("O‘chirishda xatolik: " + err.message);
+        sCtx.fill();
       }
-    };
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderGallery();
-      });
-    });
-
-    function syncAdminUI() {
-      if (isAdmin) {
-        loginSection.style.display = "none";
-        uploadForm.style.display = "block";
-      } else {
-        loginSection.style.display = "block";
-        uploadForm.style.display = "none";
-      }
-      renderGallery();
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      document.getElementById("snow-toggle").textContent = snowEnabled ? "❄️ Qor: Yoniq" : "❄️ Qor: O‘chiq";
     }
 
-    document.getElementById("openAdminBtn").addEventListener("click", () => {
-      syncAdminUI();
-      adminModal.classList.add("open");
-    });
+    // =========================================================
+    // IKKI YONDAN SALYUT EFFEKTI
+    // =========================================================
+    const fwCanvas = document.getElementById("fireworks-canvas");
+    const fCtx = fwCanvas.getContext("2d");
+    let particles = [];
+    let fwActive = true;
 
-    document.getElementById("closeAdminBtn").addEventListener("click", () => {
-      adminModal.classList.remove("open");
-    });
+    function resizeFw() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFw);
+    resizeFw();
 
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      const val = document.getElementById("adminPassInput").value.trim();
-      if (val === ADMIN_PASSWORD) {
-        isAdmin = true;
-        sessionStorage.setItem("maktab32_admin", "1");
-        syncAdminUI();
-      } else {
-        alert("Noto‘g‘ri parol!");
+    const colors = ["#fde047", "#38bdf8", "#f472b6", "#4ade80", "#fb923c", "#c084fc", "#ffffff"];
+
+    function launchSideBurst(fromLeft) {
+      const originX = fromLeft ? fwCanvas.width * 0.14 : fwCanvas.width * 0.86;
+      const originY = fwCanvas.height * (0.25 + Math.random() * 0.35);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65 + (Math.random() * 0.15);
+        const speed = Math.random() * 6 + 2.5;
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: Math.random() > 0.3 ? color : "#ffffff",
+          size: Math.random() * 3.2 + 1.5
+        });
       }
-    });
+    }
 
-    uploadForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const type = document.getElementById("mediaType").value;
-      const title = document.getElementById("mediaTitle").value.trim();
-      const desc = document.getElementById("mediaDesc").value.trim();
-      const fileInput = document.getElementById("mediaFile");
-      const urlInput = document.getElementById("mediaUrl").value.trim();
+    function animateFireworks() {
+      fCtx.fillStyle = "rgba(3, 7, 18, 0.2)";
+      fCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
 
-      const file = fileInput.files[0];
-      if (!file && !urlInput) {
-        alert("Iltimos, fayl tanlang yoki havola kiriting!");
-        return;
-      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.alpha -= 0.015;
 
-      submitMediaBtn.disabled = true;
-      uploadProgress.style.display = "block";
-      uploadProgress.textContent = "Bulutga yuklanmoqda, kuting...";
-
-      try {
-        let finalSrc = urlInput;
-
-        if (file) {
-          const ext = file.name.split(".").pop();
-          const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-          const { error: uploadErr } = await sb.storage
-            .from("media")
-            .upload(safeName, file, { cacheControl: "3600", upsert: false });
-
-          if (uploadErr) throw uploadErr;
-
-          const { data: pubData } = sb.storage.from("media").getPublicUrl(safeName);
-          finalSrc = pubData.publicUrl;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
         }
 
-        const newItem = {
-          id: "item-" + Date.now(),
-          type,
-          title,
-          desc,
-          src: finalSrc
-        };
-
-        const { error: dbErr } = await sb.from("media_items").insert([newItem]);
-        if (dbErr) throw dbErr;
-
-        uploadForm.reset();
-        adminModal.classList.remove("open");
-        await loadMediaItems();
-        alert("Muvaffaqiyatli yuklandi! Endi hamma telefonlarda ko‘rinadi.");
-      } catch (err) {
-        console.error(err);
-        alert("Yuklashda xatolik yuz berdi: " + err.message);
-      } finally {
-        submitMediaBtn.disabled = false;
-        uploadProgress.style.display = "none";
+        fCtx.save();
+        fCtx.globalAlpha = p.alpha;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fCtx.fill();
+        fCtx.restore();
       }
-    });
 
-    runEntranceEffects();
-    loadMediaItems();
+      if (fwActive) requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
+    setInterval(() => {
+      if (!fwActive) return;
+      launchSideBurst(true);
+      setTimeout(() => launchSideBurst(false), 320);
+    }, 1300);
+
+    launchSideBurst(true);
+    setTimeout(() => launchSideBurst(false), 250);
+
+    function enterSite() {
+      document.getElementById("intro-overlay").classList.add("hidden-intro");
+      setTimeout(() => {
+        fwActive = false;
+      }, 1000);
+    }
+
+    function replayIntro() {
+      fwActive = true;
+      document.getElementById("intro-overlay").classList.remove("hidden-intro");
+      animateFireworks();
+      launchSideBurst(true);
+      setTimeout(() => launchSideBurst(false), 250);
+    }
   </script>
 </body>
 </html>
