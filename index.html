@@ -170,7 +170,7 @@
   </header>
 
   <!-- ASOSIY SAHIFA -->
-  <main class="relative z-20 max-w-7xl mx-auto px-6 pt-10 pb-24">
+  <main class="relative z-20 max-w-7xl mx-auto px-6 pt-10 pb-20">
     <section class="glass-card rounded-3xl p-8 sm:p-12 mb-14 text-center">
       <div class="inline-block px-5 py-2 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-sm md:text-base font-bold mb-5">
         ✨ Kirib kelayotgan 2027-yil muborak bo‘lsin!
@@ -198,7 +198,7 @@
       </div>
     </section>
 
-    <!-- VIDEO VA MEDIA KARTALAR (Ixcham formatda) -->
+    <!-- VIDEO VA MEDIA KARTALAR -->
     <section id="media-section">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
@@ -229,7 +229,7 @@
       <div id="admin-auth-box">
         <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">🔐 Admin Panel</h3>
         <p class="text-slate-300 text-base sm:text-lg mb-6">
-          Supabase bulutiga yangi video yoki rasm yuklash uchun parolni kiriting.
+          Supabase bulutiga yangi video yoki rasm yuklash va boshqarish uchun parolni kiriting.
         </p>
         <input id="admin-pin-input" type="password" placeholder="Parolni kiriting (3232)"
           onkeydown="if(event.key==='Enter') verifyAdminPin()"
@@ -240,61 +240,78 @@
         <p id="pin-error-msg" class="text-rose-400 font-semibold mt-3 hidden"></p>
       </div>
 
-      <!-- YUKLASH QISMI -->
-      <div id="admin-upload-box" class="hidden">
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">☁️ Supabase Bulutga Yuklash</h3>
-        <p class="text-slate-300 text-base mb-6">
-          To‘g‘ridan-to‘g‘ri <code class="text-sky-300">media</code> bulutiga yuklanadi va darhol barchaga ko‘rinadi.
-        </p>
+      <!-- YUKLASH VA O'CHIRISH PANELI -->
+      <div id="admin-upload-box" class="hidden space-y-8">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">☁️ Supabase Bulutga Yuklash</h3>
+          <p class="text-slate-300 text-sm sm:text-base mb-5">
+            To‘g‘ridan-to‘g‘ri <code class="text-sky-300">media</code> bulutiga yuklanadi va darhol barchaga ko‘rinadi.
+          </p>
 
-        <form id="upload-media-form" class="space-y-4">
-          <div>
-            <label class="block text-sm font-bold text-slate-200 mb-2">Sarlavha</label>
-            <input id="media-title" type="text" required placeholder='Masalan: 8-"B" sinf: Orol dengizining qurishi'
-              class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-bold text-slate-200 mb-2">Qisqa izoh</label>
-            <textarea id="media-desc" rows="3" placeholder="Video yoki rasm haqida qisqacha izoh..."
-              class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-sm font-bold text-slate-200 mb-2">Video yoki rasm faylini tanlang (50 MB gacha tavsiya etiladi)</label>
-            <input id="media-file" type="file" accept="video/*,image/*" required
-              class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/15 text-slate-200 text-sm file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-sky-500 file:text-white file:font-bold hover:file:bg-sky-400 cursor-pointer" />
-          </div>
-
-          <!-- REAL-TIME PROGRESS BAR -->
-          <div id="progress-wrapper" class="hidden space-y-2">
-            <div class="flex justify-between text-sm font-bold text-sky-300">
-              <span id="progress-label">Tayyorlanmoqda...</span>
-              <span id="progress-percent">0%</span>
+          <form id="upload-media-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-200 mb-2">Sarlavha</label>
+              <input id="media-title" type="text" required placeholder='Masalan: 8-"B" sinf: Orol dengizining qurishi'
+                class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400" />
             </div>
-            <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden border border-white/10">
-              <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 transition-all duration-200"></div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-200 mb-2">Qisqa izoh</label>
+              <textarea id="media-desc" rows="2" placeholder="Video yoki rasm haqida qisqacha izoh..."
+                class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400"></textarea>
             </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-200 mb-2">Video yoki rasm faylini tanlang (50 MB gacha tavsiya etiladi)</label>
+              <input id="media-file" type="file" accept="video/*,image/*" required
+                class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/15 text-slate-200 text-sm file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-sky-500 file:text-white file:font-bold hover:file:bg-sky-400 cursor-pointer" />
+            </div>
+
+            <!-- REAL-TIME PROGRESS BAR -->
+            <div id="progress-wrapper" class="hidden space-y-2">
+              <div class="flex justify-between text-sm font-bold text-sky-300">
+                <span id="progress-label">Tayyorlanmoqda...</span>
+                <span id="progress-percent">0%</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden border border-white/10">
+                <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 transition-all duration-200"></div>
+              </div>
+            </div>
+
+            <button id="upload-submit-btn" type="submit"
+              class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-lg shadow-xl cursor-pointer">
+              🚀 Barchaga ko‘rinadigan qilib bulutga joylash
+            </button>
+          </form>
+
+          <div id="upload-progress-box" class="mt-4 p-4 rounded-2xl bg-slate-900/80 border border-white/10 text-sm sm:text-base text-slate-200 hidden"></div>
+        </div>
+
+        <!-- ALOHIDA O'CHIRISH PANELI -->
+        <div class="pt-6 border-t border-white/15">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h4 class="text-xl font-extrabold text-rose-300">🗑️ Yuklangan lavhalarni o‘chirish paneli</h4>
+            <span id="admin-items-count" class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-slate-200">0 ta</span>
           </div>
-
-          <button id="upload-submit-btn" type="submit"
-            class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-lg shadow-xl cursor-pointer">
-            🚀 Barchaga ko‘rinadigan qilib bulutga joylash
-          </button>
-        </form>
-
-        <div id="upload-progress-box" class="mt-5 p-4 rounded-2xl bg-slate-900/80 border border-white/10 text-sm sm:text-base text-slate-200 hidden"></div>
+          <p class="text-sm text-slate-300 mb-4">
+            Keraksiz video yoki rasmni tanlab o‘chirsangiz, saytdan ham, Supabase bulutidan ham o‘chiriladi.
+          </p>
+          <div id="admin-delete-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- FOOTER -->
-  <footer class="relative z-20 border-t border-white/10 bg-slate-950/80 py-10 text-center px-6">
-    <p class="text-xl sm:text-2xl font-bold text-white mb-2">
+  <footer class="relative z-20 border-t border-white/10 bg-slate-950/85 py-12 text-center px-6">
+    <p class="text-xl sm:text-2xl font-bold text-white mb-3">
       32-Maktab • Kirib kelayotgan 2027-yil muborak bo‘lsin! 🎄🎆
     </p>
-    <p class="text-base sm:text-lg text-slate-400">
-      Barcha yangiliklar va lavhalar bir joyda
+    <p class="text-lg sm:text-xl font-extrabold text-sky-300 mb-2">
+      Bizning maqsadimiz — maktabimizni butun dunyoga tanitish!
+    </p>
+    <p class="text-base sm:text-lg text-slate-300 font-semibold">
+      Sayt muallifi: <span class="text-amber-300">Moxirjanov Uchqunbek</span>
     </p>
   </footer>
 
@@ -317,6 +334,7 @@
       if (isAdminUnlocked) {
         document.getElementById("admin-auth-box").classList.add("hidden");
         document.getElementById("admin-upload-box").classList.remove("hidden");
+        renderAdminDeletePanel();
       } else {
         document.getElementById("admin-auth-box").classList.remove("hidden");
         document.getElementById("admin-upload-box").classList.add("hidden");
@@ -338,6 +356,8 @@
         errEl.classList.add("hidden");
         document.getElementById("admin-auth-box").classList.add("hidden");
         document.getElementById("admin-upload-box").classList.remove("hidden");
+        renderAdminDeletePanel();
+        renderAllMedia();
       } else {
         errEl.textContent = "Parol noto‘g‘ri! Qayta urinib ko‘ring.";
         errEl.classList.remove("hidden");
@@ -360,7 +380,7 @@
           : type === "success"
           ? "border-emerald-500/50 text-emerald-200"
           : "border-sky-500/40 text-sky-200";
-      box.className = `mt-5 p-4 rounded-2xl bg-slate-900/90 border ${borderClass} text-sm sm:text-base`;
+      box.className = `mt-4 p-4 rounded-2xl bg-slate-900/90 border ${borderClass} text-sm sm:text-base`;
       box.innerHTML = html;
     }
 
@@ -481,7 +501,7 @@
           closeAdminModal();
           document.getElementById("upload-progress-box").classList.add("hidden");
           document.getElementById("progress-wrapper").classList.add("hidden");
-        }, 1500);
+        }, 1200);
       } catch (err) {
         console.error(err);
         setUploadStatus(`❌ <b>Xatolik yuz berdi:</b> ${err.message || err}`, "error");
@@ -524,6 +544,42 @@
         badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-sm font-semibold self-start sm:self-auto";
       }
       renderAllMedia();
+      if (isAdminUnlocked) {
+        renderAdminDeletePanel();
+      }
+    }
+
+    function renderAdminDeletePanel() {
+      const listEl = document.getElementById("admin-delete-list");
+      const countEl = document.getElementById("admin-items-count");
+      if (!listEl || !countEl) return;
+
+      countEl.textContent = `${cloudItems.length} ta`;
+      listEl.innerHTML = "";
+
+      if (cloudItems.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-400 text-center">Hozircha o‘chirish uchun lavhalar yo‘q.</div>`;
+        return;
+      }
+
+      cloudItems.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-900/90 border border-white/10";
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}</span>
+              <span class="text-xs text-slate-400 truncate">${item.storagePath || ""}</span>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-white truncate">${item.title}</p>
+          </div>
+          <button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 text-rose-200 text-xs sm:text-sm font-bold cursor-pointer">
+            🗑️ O‘chirish
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
     }
 
     async function deleteMediaItem(id, storagePath) {
