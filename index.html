@@ -90,7 +90,7 @@
       to { background-position: 250% center; }
     }
 
-    /* Kattalashtirilgan shisha kartalar */
+    /* Shisha kartalar */
     .glass-card {
       background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(18px);
@@ -101,7 +101,7 @@
     }
     .glass-card:hover {
       border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-6px);
+      transform: translateY(-5px);
     }
   </style>
 </head>
@@ -141,28 +141,28 @@
 
   <!-- YUQORI MENYU -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/75 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-2xl font-extrabold text-white shadow-lg">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-xl font-extrabold text-white shadow-lg">
           32
         </div>
         <div>
-          <span class="text-2xl md:text-3xl font-extrabold tracking-tight text-white block">32-Maktab</span>
-          <span class="text-sm md:text-base text-sky-300 font-semibold">2027-yil muborak bo‘lsin! ❄️</span>
+          <span class="text-xl md:text-2xl font-extrabold tracking-tight text-white block">32-Maktab</span>
+          <span class="text-xs md:text-sm text-sky-300 font-semibold">2027-yil muborak bo‘lsin! ❄️</span>
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-3 sm:gap-4">
-        <a href="#media-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base md:text-lg transition">
+      <nav class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+        <a href="#media-section" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm md:text-base transition">
           🎬 Videolar
         </a>
-        <button id="snow-toggle" onclick="toggleSnow()" class="px-5 py-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-bold text-base md:text-lg transition cursor-pointer">
+        <button id="snow-toggle" onclick="toggleSnow()" class="px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-bold text-sm md:text-base transition cursor-pointer">
           ❄️ Qor: Yoniq
         </button>
-        <button onclick="replayIntro()" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold text-base md:text-lg transition cursor-pointer">
+        <button onclick="replayIntro()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold text-sm md:text-base transition cursor-pointer">
           🎆 Salyut
         </button>
-        <button onclick="openAdminModal()" class="px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold text-base md:text-lg transition cursor-pointer">
+        <button onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold text-sm md:text-base transition cursor-pointer">
           ☁️ Admin
         </button>
       </nav>
@@ -170,51 +170,51 @@
   </header>
 
   <!-- ASOSIY SAHIFA -->
-  <main class="relative z-20 max-w-7xl mx-auto px-6 pt-12 pb-24">
-    <section class="glass-card rounded-3xl p-8 sm:p-14 mb-16 text-center">
-      <div class="inline-block px-5 py-2 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-base md:text-lg font-bold mb-6">
+  <main class="relative z-20 max-w-7xl mx-auto px-6 pt-10 pb-24">
+    <section class="glass-card rounded-3xl p-8 sm:p-12 mb-14 text-center">
+      <div class="inline-block px-5 py-2 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-sm md:text-base font-bold mb-5">
         ✨ Kirib kelayotgan 2027-yil muborak bo‘lsin!
       </div>
-      <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-5">
         32-Maktab — <span class="text-sky-400">Yorqin lahzalar</span> va yangi yutuqlar
       </h2>
-      <p class="text-xl sm:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
+      <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
         Maktab hayotidagi eng chiroyli lavhalar, bayram tabriklari va qiziqarli videolar Supabase bulutidan barcha tashrif buyuruvchilarga ko‘rsatiladi.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
-          <div class="text-4xl md:text-5xl font-extrabold text-sky-400 mb-2">1 200+</div>
-          <div class="text-lg sm:text-xl text-slate-300 font-medium">O‘quvchilar</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1.5">700 ga yaqin</div>
+          <div class="text-base sm:text-lg text-slate-300 font-medium">O‘quvchilar</div>
         </div>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
-          <div class="text-4xl md:text-5xl font-extrabold text-amber-300 mb-2">2027</div>
-          <div class="text-lg sm:text-xl text-slate-300 font-medium">Yangi yil muborak!</div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 mb-1.5">2027</div>
+          <div class="text-base sm:text-lg text-slate-300 font-medium">Yangi yil muborak!</div>
         </div>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
-          <div class="text-4xl md:text-5xl font-extrabold text-emerald-400 mb-2">Cloud</div>
-          <div class="text-lg sm:text-xl text-slate-300 font-medium">Supabase media bazasi</div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-1.5">Cloud</div>
+          <div class="text-base sm:text-lg text-slate-300 font-medium">Supabase media bazasi</div>
         </div>
       </div>
     </section>
 
-    <!-- VIDEO VA MEDIA KARTALAR -->
+    <!-- VIDEO VA MEDIA KARTALAR (Ixcham formatda) -->
     <section id="media-section">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h3 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3">
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-white mb-2">
             Video va Fotolavhalar
           </h3>
-          <p class="text-lg sm:text-xl text-slate-300">
+          <p class="text-base sm:text-lg text-slate-300">
             Bulutga yuklangan barcha lavhalar barchaga ko‘rinadi
           </p>
         </div>
-        <span id="cloud-status-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-200 text-sm sm:text-base font-semibold">
+        <span id="cloud-status-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-200 text-sm font-semibold self-start sm:self-auto">
           ⏳ Bazaga ulanilmoqda...
         </span>
       </div>
 
-      <div id="media-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-10"></div>
+      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
   </main>
 
@@ -300,7 +300,7 @@
 
   <script>
     // =========================================================
-    // YANGI SUPABASE LOYIHASI SOZLAMALARI
+    // SUPABASE LOYIHASI SOZLAMALARI
     // =========================================================
     const SUPABASE_URL = "https://sxkwbxtkelncvpvshgya.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_-veC2brNiBGH4SkK1_0vlA_XDyYtwo7";
@@ -517,11 +517,11 @@
         }));
 
         badge.textContent = `☁️ Supabase faol • ${cloudItems.length} ta lavha`;
-        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-sm sm:text-base font-semibold";
+        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-sm font-semibold self-start sm:self-auto";
       } catch (err) {
         console.error("Load media error:", err);
         badge.textContent = "⚠️ Baza bilan aloqa xatosi";
-        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-sm sm:text-base font-semibold";
+        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-sm font-semibold self-start sm:self-auto";
       }
       renderAllMedia();
     }
@@ -557,11 +557,11 @@
 
     function handleMediaError(el, title) {
       const box = document.createElement("div");
-      box.className = "w-full h-80 sm:h-96 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center p-8 text-center border-b border-white/10";
+      box.className = "w-full h-52 sm:h-60 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center p-5 text-center border-b border-white/10";
       box.innerHTML = `
-        <span class="text-5xl mb-3">⚠️</span>
-        <p class="text-xl font-bold text-amber-300">Media faylni yuklab bo‘lmadi</p>
-        <p class="text-base text-slate-300 mt-2">"${title}"</p>
+        <span class="text-4xl mb-2">⚠️</span>
+        <p class="text-base font-bold text-amber-300">Media faylni yuklab bo‘lmadi</p>
+        <p class="text-sm text-slate-300 mt-1">"${title}"</p>
       `;
       el.replaceWith(box);
     }
@@ -572,10 +572,10 @@
 
       if (cloudItems.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full glass-card rounded-3xl p-12 text-center">
-            <span class="text-6xl block mb-4">🎬</span>
-            <h4 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Hozircha bulutda lavhalar yo‘q</h4>
-            <p class="text-lg text-slate-300 max-w-xl mx-auto mb-6">
+          <div class="col-span-full glass-card rounded-3xl p-10 text-center">
+            <span class="text-5xl block mb-3">🎬</span>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Hozircha bulutda lavhalar yo‘q</h4>
+            <p class="text-base text-slate-300 max-w-xl mx-auto">
               Yuqoridagi <b>☁️ Admin</b> tugmasi (parol: <code class="text-sky-300">3232</code>) orqali video yoki rasmni Supabase bulutiga yuklang.
             </p>
           </div>
@@ -585,37 +585,37 @@
 
       cloudItems.forEach((item) => {
         const card = document.createElement("article");
-        card.className = "glass-card rounded-3xl overflow-hidden flex flex-col";
+        card.className = "glass-card rounded-2xl overflow-hidden flex flex-col";
 
         const mediaHtml =
           item.type === "image"
-            ? `<img src="${item.src}" alt="${item.title}" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-80 sm:h-96 object-cover" />`
-            : `<video controls playsinline preload="metadata" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-80 sm:h-96 object-cover bg-black">
+            ? `<img src="${item.src}" alt="${item.title}" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-52 sm:h-60 object-cover" />`
+            : `<video controls playsinline preload="metadata" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-52 sm:h-60 object-cover bg-black">
                  <source src="${item.src}" type="video/mp4">
                  Brauzeringiz videoni qo‘llab-quvvatlamaydi.
                </video>`;
 
         const deleteBtn = isAdminUnlocked
-          ? `<button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold cursor-pointer">🗑️ O‘chirish</button>`
+          ? `<button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold cursor-pointer">🗑️ O‘chirish</button>`
           : "";
 
         card.innerHTML = `
           ${mediaHtml}
-          <div class="p-8 sm:p-10 flex-1 flex flex-col justify-between">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
-                  <span class="inline-block px-4 py-1.5 rounded-full bg-sky-500/20 text-sky-300 text-sm sm:text-base font-bold">
+                  <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs sm:text-sm font-bold">
                     ${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}
                   </span>
-                  <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs sm:text-sm font-semibold">☁️ Bulut</span>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">☁️ Bulut</span>
                 </div>
                 ${deleteBtn}
               </div>
-              <h4 class="text-2xl sm:text-3xl font-extrabold text-white mb-4 leading-snug">
+              <h4 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-snug line-clamp-2">
                 ${item.title}
               </h4>
-              <p class="text-lg sm:text-xl text-slate-300 leading-relaxed">
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed line-clamp-3">
                 ${item.desc}
               </p>
             </div>
