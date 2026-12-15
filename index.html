@@ -139,6 +139,26 @@
     </div>
   </div>
 
+  <!-- ENG TEPA IJTIMOIY TARMOQLAR BO'LIMI -->
+  <div class="bg-slate-950/95 border-b border-white/10 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <span class="font-bold text-sky-300 flex items-center gap-1.5">
+        🌐 Rasmiy sahifalarimiz:
+      </span>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://t.me/maktab032" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-bold transition">
+          ✈️ Telegram (@maktab032)
+        </a>
+        <!-- INSTAGRAM HAVOLASI: kerak bo'lsa https://instagram.com/maktab032 kabi o'zgartiring -->
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 border border-pink-400/30 text-pink-200 font-bold transition">
+          📸 Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- YUQORI MENYU -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/75 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -313,6 +333,14 @@
     <p class="text-base sm:text-lg text-slate-300 font-semibold">
       Sayt muallifi: <span class="text-amber-300">Moxirjanov Uchqunbek</span>
     </p>
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
+      <a href="https://t.me/maktab032" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-bold">
+        ✈️ Telegram: t.me/maktab032
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-pink-300 hover:underline font-bold">
+        📸 Instagram
+      </a>
+    </div>
   </footer>
 
   <script>
@@ -400,7 +428,7 @@
         const url = `${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${encodeURIComponent(storagePath)}`;
 
         xhr.open("POST", url, true);
-        xhr.timeout = 180000; // 3 daqiqa
+        xhr.timeout = 180000;
         xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
         xhr.setRequestHeader("Authorization", `Bearer ${SUPABASE_ANON_KEY}`);
         xhr.setRequestHeader("x-upsert", "true");
