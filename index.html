@@ -101,7 +101,7 @@
     }
     .glass-card:hover {
       border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-5px);
+      transform: translateY(-4px);
     }
   </style>
 </head>
@@ -171,7 +171,7 @@
 
   <!-- ASOSIY SAHIFA -->
   <main class="relative z-20 max-w-7xl mx-auto px-6 pt-10 pb-20">
-    <section class="glass-card rounded-3xl p-8 sm:p-12 mb-14 text-center">
+    <section class="glass-card rounded-3xl p-8 sm:p-12 mb-12 text-center">
       <div class="inline-block px-5 py-2 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-sm md:text-base font-bold mb-5">
         ✨ Kirib kelayotgan 2027-yil muborak bo‘lsin!
       </div>
@@ -198,23 +198,23 @@
       </div>
     </section>
 
-    <!-- VIDEO VA MEDIA KARTALAR -->
+    <!-- VIDEO VA MEDIA KARTALAR (Ixcham 4 ustunli panjara) -->
     <section id="media-section">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
         <div>
-          <h3 class="text-2xl sm:text-4xl font-extrabold text-white mb-2">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
             Video va Fotolavhalar
           </h3>
-          <p class="text-base sm:text-lg text-slate-300">
-            Bulutga yuklangan barcha lavhalar barchaga ko‘rinadi
+          <p class="text-sm sm:text-base text-slate-300">
+            Bulutga yuklangan barcha lavhalar barchaga ko‘rinadi (kattalashtirish uchun video ichidagi to‘liq ekran tugmasini bosing)
           </p>
         </div>
-        <span id="cloud-status-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-200 text-sm font-semibold self-start sm:self-auto">
+        <span id="cloud-status-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-200 text-xs sm:text-sm font-semibold self-start sm:self-auto">
           ⏳ Bazaga ulanilmoqda...
         </span>
       </div>
 
-      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
     </section>
   </main>
 
@@ -537,11 +537,11 @@
         }));
 
         badge.textContent = `☁️ Supabase faol • ${cloudItems.length} ta lavha`;
-        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-sm font-semibold self-start sm:self-auto";
+        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs sm:text-sm font-semibold self-start sm:self-auto";
       } catch (err) {
         console.error("Load media error:", err);
         badge.textContent = "⚠️ Baza bilan aloqa xatosi";
-        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-sm font-semibold self-start sm:self-auto";
+        badge.className = "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs sm:text-sm font-semibold self-start sm:self-auto";
       }
       renderAllMedia();
       if (isAdminUnlocked) {
@@ -613,11 +613,11 @@
 
     function handleMediaError(el, title) {
       const box = document.createElement("div");
-      box.className = "w-full h-52 sm:h-60 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center p-5 text-center border-b border-white/10";
+      box.className = "w-full h-36 sm:h-40 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center p-4 text-center border-b border-white/10";
       box.innerHTML = `
-        <span class="text-4xl mb-2">⚠️</span>
-        <p class="text-base font-bold text-amber-300">Media faylni yuklab bo‘lmadi</p>
-        <p class="text-sm text-slate-300 mt-1">"${title}"</p>
+        <span class="text-3xl mb-1">⚠️</span>
+        <p class="text-xs font-bold text-amber-300">Media faylni yuklab bo‘lmadi</p>
+        <p class="text-xs text-slate-300 mt-1 line-clamp-1">"${title}"</p>
       `;
       el.replaceWith(box);
     }
@@ -645,33 +645,37 @@
 
         const mediaHtml =
           item.type === "image"
-            ? `<img src="${item.src}" alt="${item.title}" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-52 sm:h-60 object-cover" />`
-            : `<video controls playsinline preload="metadata" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-52 sm:h-60 object-cover bg-black">
-                 <source src="${item.src}" type="video/mp4">
-                 Brauzeringiz videoni qo‘llab-quvvatlamaydi.
-               </video>`;
+            ? `<div class="w-full h-36 sm:h-40 bg-slate-950 overflow-hidden">
+                 <img src="${item.src}" alt="${item.title}" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-full object-cover" />
+               </div>`
+            : `<div class="w-full h-36 sm:h-40 bg-black overflow-hidden">
+                 <video controls playsinline preload="metadata" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-full object-contain bg-black">
+                   <source src="${item.src}" type="video/mp4">
+                   Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+                 </video>
+               </div>`;
 
         const deleteBtn = isAdminUnlocked
-          ? `<button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold cursor-pointer">🗑️ O‘chirish</button>`
+          ? `<button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')" class="px-2 py-0.5 rounded-md bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-[11px] font-bold cursor-pointer">🗑️</button>`
           : "";
 
         card.innerHTML = `
           ${mediaHtml}
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                  <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs sm:text-sm font-bold">
+              <div class="flex items-center justify-between gap-1.5 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-bold">
                     ${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}
                   </span>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">☁️ Bulut</span>
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">☁️ Bulut</span>
                 </div>
                 ${deleteBtn}
               </div>
-              <h4 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-snug line-clamp-2">
+              <h4 class="text-base font-extrabold text-white mb-1.5 leading-snug line-clamp-2">
                 ${item.title}
               </h4>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed line-clamp-3">
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
                 ${item.desc}
               </p>
             </div>
