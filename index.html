@@ -615,8 +615,8 @@
     let cloudItems = [];
     let snowEnabled = true;
 
-    function escapeHtml(str = "") {
-      return String(str)
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&")
         .replace(/</g, "<")
         .replace(/>/g, ">")
@@ -645,20 +645,20 @@
     }
 
     // Scroll Progress Bar
-    window.addEventListener("scroll", () => {
+    window.addEventListener("scroll", function () {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       const bar = document.getElementById("scroll-progress");
-      if (bar) bar.style.width = `${pct}%`;
+      if (bar) bar.style.width = pct + "%";
     });
 
     // Sichqoncha nuri
     const cursorGlow = document.getElementById("cursor-glow");
-    window.addEventListener("mousemove", (e) => {
+    window.addEventListener("mousemove", function (e) {
       if (!cursorGlow) return;
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
+      cursorGlow.style.left = e.clientX + "px";
+      cursorGlow.style.top = e.clientY + "px";
     });
 
     // 2027-yil Countdown taymeri
@@ -698,7 +698,7 @@
       const overlay = document.getElementById("intro-overlay");
       if (overlay) {
         overlay.style.display = "flex";
-        requestAnimationFrame(() => {
+        requestAnimationFrame(function () {
           overlay.classList.remove("hidden-intro");
         });
       }
@@ -717,7 +717,7 @@
       fwCanvas.height = window.innerHeight;
     }
 
-    function spawnBurst(side = "random") {
+    function spawnBurst(side) {
       if (!fwCanvas) return;
       let x;
       if (side === "left") {
@@ -735,12 +735,12 @@
         const angle = (Math.PI * 2 * i) / 42;
         const speed = Math.random() * 4.8 + 1.6;
         particles.push({
-          x,
-          y,
+          x: x,
+          y: y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
-          color
+          color: color
         });
       }
     }
@@ -748,9 +748,12 @@
     function drawFireworks() {
       if (!fwCtx || !fwCanvas) return;
       fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-      particles = particles.filter((p) => p.alpha > 0.02);
+      particles = particles.filter(function (p) {
+        return p.alpha > 0.02;
+      });
 
-      for (const p of particles) {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.055;
@@ -764,7 +767,8 @@
         fwCtx.restore();
       }
 
-      const overlayVisible = document.getElementById("intro-overlay")?.style.display !== "none";
+      const overlayEl = document.getElementById("intro-overlay");
+      const overlayVisible = overlayEl && overlayEl.style.display !== "none";
       if (particles.length > 0 || overlayVisible) {
         requestAnimationFrame(drawFireworks);
       } else {
@@ -779,7 +783,7 @@
 
       if (burstTimer) clearInterval(burstTimer);
       let count = 0;
-      burstTimer = setInterval(() => {
+      burstTimer = setInterval(function () {
         count += 1;
         spawnBurst("left");
         spawnBurst("right");
@@ -805,13 +809,16 @@
       snowCanvas.width = window.innerWidth;
       snowCanvas.height = window.innerHeight;
       const count = Math.min(90, Math.floor(window.innerWidth / 18));
-      snowflakes = Array.from({ length: count }, () => ({
-        x: Math.random() * snowCanvas.width,
-        y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.8 + 1,
-        d: Math.random() * 1.2 + 0.4,
-        drift: Math.random() * 0.8 - 0.4
-      }));
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 2.8 + 1,
+          d: Math.random() * 1.2 + 0.4,
+          drift: Math.random() * 0.8 - 0.4
+        });
+      }
     }
 
     function animateSnow() {
@@ -820,7 +827,8 @@
       if (snowEnabled) {
         snowCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
         snowCtx.beginPath();
-        for (const f of snowflakes) {
+        for (let i = 0; i < snowflakes.length; i++) {
+          const f = snowflakes[i];
           snowCtx.moveTo(f.x, f.y);
           snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           f.y += f.d;
@@ -843,7 +851,7 @@
       if (btn) btn.textContent = snowEnabled ? "❄️ Qor: Yoniq" : "❄️ Qor: O‘chiq";
     }
 
-    window.addEventListener("resize", () => {
+    window.addEventListener("resize", function () {
       initSnow();
       resizeFireworks();
     });
@@ -901,20 +909,20 @@
     async function loadCloudMedia() {
       const grid = document.getElementById("media-grid");
       if (grid && cloudItems.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sky-300 font-semibold">⏳ Videolar yuklanmoqda...</div>`;
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-sky-300 font-semibold">⏳ Videolar yuklanmoqda...</div>';
       }
 
       try {
-        const endpoint = `${SUPABASE_URL}/rest/v1/media_items?select=id,title,description,media_type,file_url,storage_path,created_at&order=created_at.desc`;
+        const endpoint = SUPABASE_URL + "/rest/v1/media_items?select=id,title,description,media_type,file_url,storage_path,created_at&order=created_at.desc";
         const res = await fetch(endpoint, {
           headers: {
             apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            Authorization: "Bearer " + SUPABASE_ANON_KEY
           }
         });
 
         if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
+          throw new Error("HTTP " + res.status);
         }
 
         const data = await res.json();
@@ -925,7 +933,7 @@
       } catch (err) {
         console.error("Supabase o‘qish xatosi:", err);
         if (grid) {
-          grid.innerHTML = `<div class="col-span-full text-center py-10 text-rose-400 font-semibold">⚠️ Bazadan ma’lumot olishda xato yuz berdi.</div>`;
+          grid.innerHTML = '<div class="col-span-full text-center py-10 text-rose-400 font-semibold">⚠️ Bazadan ma’lumot olishda xato yuz berdi.</div>';
         }
       }
     }
@@ -934,43 +942,43 @@
       const grid = document.getElementById("media-grid");
       if (!grid) return;
 
-      const q = (document.getElementById("media-search")?.value || "").trim().toLowerCase();
-      const videos = cloudItems.filter((item) => {
+      const searchEl = document.getElementById("media-search");
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const videos = cloudItems.filter(function (item) {
         const isVideo = (item.media_type || "video").toLowerCase() === "video";
         if (!isVideo) return false;
         if (!q) return true;
-        const hay = `${item.title || ""} ${item.description || ""}`.toLowerCase();
-        return hay.includes(q);
+        const hay = ((item.title || "") + " " + (item.description || "")).toLowerCase();
+        return hay.indexOf(q) !== -1;
       });
 
       if (videos.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full glass-card rounded-2xl p-10 text-center text-slate-300">
-            <p class="text-xl font-bold text-white mb-2">🎬 Hozircha videolar yo‘q</p>
-            <p class="text-sm text-slate-400">Admin panel orqali yangi video qo‘shishingiz mumkin.</p>
-          </div>
-        `;
+        grid.innerHTML =
+          '<div class="col-span-full glass-card rounded-2xl p-10 text-center text-slate-300">' +
+            '<p class="text-xl font-bold text-white mb-2">🎬 Hozircha videolar yo‘q</p>' +
+            '<p class="text-sm text-slate-400">Admin panel orqali yangi video qo‘shishingiz mumkin.</p>' +
+          '</div>';
         return;
       }
 
       grid.innerHTML = videos
-        .map((item) => {
+        .map(function (item) {
           const safeUrl = escapeHtml(item.file_url || "");
           const safeTitle = escapeHtml(item.title || "Video lavha");
           const safeDesc = escapeHtml(item.description || "");
-          return `
-            <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-              <div class="bg-black aspect-video relative">
-                <video src="${safeUrl}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
-              </div>
-              <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-                <div>
-                  <h4 class="font-extrabold text-white text-base leading-snug">${safeTitle}</h4>
-                  ${safeDesc ? `<p class="text-xs text-slate-300 mt-1 leading-relaxed">${safeDesc}</p>` : ""}
-                </div>
-              </div>
-            </div>
-          `;
+          return (
+            '<div class="glass-card rounded-2xl overflow-hidden flex flex-col">' +
+              '<div class="bg-black aspect-video relative">' +
+                '<video src="' + safeUrl + '" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>' +
+              '</div>' +
+              '<div class="p-4 flex-1 flex flex-col justify-between gap-2">' +
+                '<div>' +
+                  '<h4 class="font-extrabold text-white text-base leading-snug">' + safeTitle + '</h4>' +
+                  (safeDesc ? '<p class="text-xs text-slate-300 mt-1 leading-relaxed">' + safeDesc + '</p>' : "") +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
         })
         .join("");
     }
@@ -979,33 +987,35 @@
       const grid = document.getElementById("certificates-grid");
       if (!grid) return;
 
-      const certs = cloudItems.filter((item) => (item.media_type || "").toLowerCase() === "certificate");
+      const certs = cloudItems.filter(function (item) {
+        return (item.media_type || "").toLowerCase() === "certificate";
+      });
+
       if (certs.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-300">
-            <p class="text-base font-bold text-white mb-1">📜 Hozircha sertifikat rasmlari qo‘shilmagan</p>
-            <p class="text-xs text-slate-400">Admin panelda "Milliy sertifikat olgan o‘quvchi"ni tanlab yuklang.</p>
-          </div>
-        `;
+        grid.innerHTML =
+          '<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-300">' +
+            '<p class="text-base font-bold text-white mb-1">📜 Hozircha sertifikat rasmlari qo‘shilmagan</p>' +
+            '<p class="text-xs text-slate-400">Admin panelda "Milliy sertifikat olgan o‘quvchi"ni tanlab yuklang.</p>' +
+          '</div>';
         return;
       }
 
       grid.innerHTML = certs
-        .map((item) => {
+        .map(function (item) {
           const safeUrl = escapeHtml(item.file_url || "");
           const safeTitle = escapeHtml(item.title || "Sertifikat");
           const safeDesc = escapeHtml(item.description || "");
-          return `
-            <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-              <div class="bg-slate-900 aspect-[4/3] overflow-hidden">
-                <img src="${safeUrl}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
-              </div>
-              <div class="p-4">
-                <h4 class="font-extrabold text-white text-base leading-snug">${safeTitle}</h4>
-                ${safeDesc ? `<p class="text-xs text-amber-200/90 mt-1">${safeDesc}</p>` : ""}
-              </div>
-            </div>
-          `;
+          return (
+            '<div class="glass-card rounded-2xl overflow-hidden flex flex-col">' +
+              '<div class="bg-slate-900 aspect-[4/3] overflow-hidden">' +
+                '<img src="' + safeUrl + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-300" />' +
+              '</div>' +
+              '<div class="p-4">' +
+                '<h4 class="font-extrabold text-white text-base leading-snug">' + safeTitle + '</h4>' +
+                (safeDesc ? '<p class="text-xs text-amber-200/90 mt-1">' + safeDesc + '</p>' : "") +
+              '</div>' +
+            '</div>'
+          );
         })
         .join("");
     }
@@ -1015,28 +1025,28 @@
       const countEl = document.getElementById("admin-items-count");
       if (!listEl) return;
 
-      if (countEl) countEl.textContent = `${cloudItems.length} ta`;
+      if (countEl) countEl.textContent = cloudItems.length + " ta";
 
       if (cloudItems.length === 0) {
-        listEl.innerHTML = `<p class="text-sm text-slate-400">Hozircha yuklangan fayllar yo‘q.</p>`;
+        listEl.innerHTML = '<p class="text-sm text-slate-400">Hozircha yuklangan fayllar yo‘q.</p>';
         return;
       }
 
       listEl.innerHTML = cloudItems
-        .map((item) => {
+        .map(function (item) {
           const badge = (item.media_type || "").toLowerCase() === "certificate" ? "📜 Sertifikat" : "🎥 Video";
-          return `
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/80 border border-white/10">
-              <div class="min-w-0">
-                <span class="text-xs font-bold text-sky-300">${badge}</span>
-                <p class="text-sm font-bold text-white truncate">${escapeHtml(item.title || "Nomsiz")}</p>
-              </div>
-              <button type="button" onclick="deleteCloudItem('${escapeHtml(item.id)}', '${escapeHtml(item.storage_path || "")}')"
-                class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/40 text-rose-200 text-xs font-bold shrink-0 cursor-pointer">
-                O‘chirish
-              </button>
-            </div>
-          `;
+          return (
+            '<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/80 border border-white/10">' +
+              '<div class="min-w-0">' +
+                '<span class="text-xs font-bold text-sky-300">' + badge + '</span>' +
+                '<p class="text-sm font-bold text-white truncate">' + escapeHtml(item.title || "Nomsiz") + '</p>' +
+              '</div>' +
+              '<button type="button" onclick="deleteCloudItem(\'' + escapeHtml(item.id) + '\', \'' + escapeHtml(item.storage_path || "") + '\')" ' +
+                'class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/40 text-rose-200 text-xs font-bold shrink-0 cursor-pointer">' +
+                'O‘chirish' +
+              '</button>' +
+            '</div>'
+          );
         })
         .join("");
     }
@@ -1045,123 +1055,129 @@
     // YUKLASH VA O'CHIRISH
     // =========================================================
     function uploadFileWithProgress(path, file, onProgress) {
-      return new Promise((resolve, reject) => {
+      return new Promise(function (resolve, reject) {
         const xhr = new XMLHttpRequest();
-        const url = `${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${encodeURIComponent(path)}`;
+        const url = SUPABASE_URL + "/storage/v1/object/" + STORAGE_BUCKET + "/" + encodeURIComponent(path);
         xhr.open("POST", url);
         xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
-        xhr.setRequestHeader("Authorization", `Bearer ${SUPABASE_ANON_KEY}`);
+        xhr.setRequestHeader("Authorization", "Bearer " + SUPABASE_ANON_KEY);
         xhr.setRequestHeader("x-upsert", "true");
         xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
 
-        xhr.upload.onprogress = (e) => {
+        xhr.upload.onprogress = function (e) {
           if (e.lengthComputable && typeof onProgress === "function") {
             const pct = Math.round((e.loaded / e.total) * 100);
             onProgress(pct);
           }
         };
 
-        xhr.onload = () => {
+        xhr.onload = function () {
           if (xhr.status >= 200 && xhr.status < 300) {
-            resolve(`${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`);
+            resolve(SUPABASE_URL + "/storage/v1/object/public/" + STORAGE_BUCKET + "/" + path);
           } else {
-            reject(new Error(`Storage xatosi (${xhr.status}): ${xhr.responseText}`));
+            reject(new Error("Storage xatosi (" + xhr.status + "): " + xhr.responseText));
           }
         };
 
-        xhr.onerror = () => reject(new Error("Tarmoq xatosi (Storage)"));
+        xhr.onerror = function () {
+          reject(new Error("Tarmoq xatosi (Storage)"));
+        };
         xhr.send(file);
       });
     }
 
-    document.getElementById("upload-media-form")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isAdminUnlocked) {
-        alert("Avval admin parolini kiriting!");
-        return;
-      }
-
-      const category = document.getElementById("media-category").value;
-      const title = document.getElementById("media-title").value.trim();
-      const description = document.getElementById("media-desc").value.trim();
-      const fileInput = document.getElementById("media-file");
-      const file = fileInput.files[0];
-
-      const btn = document.getElementById("upload-submit-btn");
-      const progressWrapper = document.getElementById("progress-wrapper");
-      const progressBar = document.getElementById("progress-bar");
-      const progressLabel = document.getElementById("progress-label");
-      const progressPercent = document.getElementById("progress-percent");
-      const statusBox = document.getElementById("upload-progress-box");
-
-      if (!file || !title) return;
-
-      const sizeMb = file.size / (1024 * 1024);
-      if (sizeMb > MAX_FILE_SIZE_MB) {
-        statusBox.classList.remove("hidden");
-        statusBox.innerHTML = `<span class="text-rose-400 font-bold">❌ Fayl hajmi ${MAX_FILE_SIZE_MB} MB dan katta (${sizeMb.toFixed(1)} MB).</span>`;
-        return;
-      }
-
-      try {
-        btn.disabled = true;
-        progressWrapper.classList.remove("hidden");
-        statusBox.classList.remove("hidden");
-        progressLabel.textContent = "Fayl Storage’ga yuklanmoqda...";
-        progressBar.style.width = "10%";
-        progressPercent.textContent = "10%";
-        statusBox.innerHTML = "⏳ Fayl bulutga yuklanyapti...";
-
-        const cleanExt = (file.name.split(".").pop() || "bin").replace(/[^a-zA-Z0-9]/g, "");
-        const storagePath = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${cleanExt}`;
-
-        const publicUrl = await uploadFileWithProgress(storagePath, file, (pct) => {
-          const scaled = Math.min(85, Math.max(10, Math.round(pct * 0.85)));
-          progressBar.style.width = `${scaled}%`;
-          progressPercent.textContent = `${scaled}%`;
-        });
-
-        progressLabel.textContent = "Ma’lumot bazaga yozilmoqda...";
-        progressBar.style.width = "92%";
-        progressPercent.textContent = "92%";
-
-        const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/media_items`, {
-          method: "POST",
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            "Content-Type": "application/json",
-            Prefer: "return=representation"
-          },
-          body: JSON.stringify({
-            title,
-            description,
-            media_type: category,
-            file_url: publicUrl,
-            storage_path: storagePath
-          })
-        });
-
-        if (!insertRes.ok) {
-          const errText = await insertRes.text();
-          throw new Error(`Baza xatosi (${insertRes.status}): ${errText}`);
+    const uploadForm = document.getElementById("upload-media-form");
+    if (uploadForm) {
+      uploadForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!isAdminUnlocked) {
+          alert("Avval admin parolini kiriting!");
+          return;
         }
 
-        progressBar.style.width = "100%";
-        progressPercent.textContent = "100%";
-        progressLabel.textContent = "Tayyor!";
-        statusBox.innerHTML = `<span class="text-emerald-400 font-bold">✅ Muvaffaqiyatli yuklandi va saytda ko‘rindi!</span>`;
+        const category = document.getElementById("media-category").value;
+        const title = document.getElementById("media-title").value.trim();
+        const description = document.getElementById("media-desc").value.trim();
+        const fileInput = document.getElementById("media-file");
+        const file = fileInput.files[0];
 
-        document.getElementById("upload-media-form").reset();
-        handleCategoryChange();
-        await loadCloudMedia();
-      } catch (err) {
-        console.error(err);
-        statusBox.innerHTML = `<span class="text-rose-400 font-bold">❌ Xato: ${escapeHtml(err.message)}</span>`;
-      } finally {
-        btn.disabled = false;
-      }
-    });
+        const btn = document.getElementById("upload-submit-btn");
+        const progressWrapper = document.getElementById("progress-wrapper");
+        const progressBar = document.getElementById("progress-bar");
+        const progressLabel = document.getElementById("progress-label");
+        const progressPercent = document.getElementById("progress-percent");
+        const statusBox = document.getElementById("upload-progress-box");
+
+        if (!file || !title) return;
+
+        const sizeMb = file.size / (1024 * 1024);
+        if (sizeMb > MAX_FILE_SIZE_MB) {
+          statusBox.classList.remove("hidden");
+          statusBox.innerHTML = '<span class="text-rose-400 font-bold">❌ Fayl hajmi ' + MAX_FILE_SIZE_MB + ' MB dan katta (' + sizeMb.toFixed(1) + ' MB).</span>';
+          return;
+        }
+
+        try {
+          btn.disabled = true;
+          progressWrapper.classList.remove("hidden");
+          statusBox.classList.remove("hidden");
+          progressLabel.textContent = "Fayl Storage’ga yuklanmoqda...";
+          progressBar.style.width = "10%";
+          progressPercent.textContent = "10%";
+          statusBox.innerHTML = "⏳ Fayl bulutga yuklanyapti...";
+
+          const parts = file.name.split(".");
+          const cleanExt = (parts.length > 1 ? parts.pop() : "bin").replace(/[^a-zA-Z0-9]/g, "");
+          const storagePath = Date.now() + "_" + Math.random().toString(36).slice(2, 7) + "." + cleanExt;
+
+          const publicUrl = await uploadFileWithProgress(storagePath, file, function (pct) {
+            const scaled = Math.min(85, Math.max(10, Math.round(pct * 0.85)));
+            progressBar.style.width = scaled + "%";
+            progressPercent.textContent = scaled + "%";
+          });
+
+          progressLabel.textContent = "Ma’lumot bazaga yozilmoqda...";
+          progressBar.style.width = "92%";
+          progressPercent.textContent = "92%";
+
+          const insertRes = await fetch(SUPABASE_URL + "/rest/v1/media_items", {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: "Bearer " + SUPABASE_ANON_KEY,
+              "Content-Type": "application/json",
+              Prefer: "return=representation"
+            },
+            body: JSON.stringify({
+              title: title,
+              description: description,
+              media_type: category,
+              file_url: publicUrl,
+              storage_path: storagePath
+            })
+          });
+
+          if (!insertRes.ok) {
+            const errText = await insertRes.text();
+            throw new Error("Baza xatosi (" + insertRes.status + "): " + errText);
+          }
+
+          progressBar.style.width = "100%";
+          progressPercent.textContent = "100%";
+          progressLabel.textContent = "Tayyor!";
+          statusBox.innerHTML = '<span class="text-emerald-400 font-bold">✅ Muvaffaqiyatli yuklandi va saytda ko‘rindi!</span>';
+
+          uploadForm.reset();
+          handleCategoryChange();
+          await loadCloudMedia();
+        } catch (err) {
+          console.error(err);
+          statusBox.innerHTML = '<span class="text-rose-400 font-bold">❌ Xato: ' + escapeHtml(err.message) + '</span>';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
 
     async function deleteCloudItem(id, storagePath) {
       if (!isAdminUnlocked || !id) return;
@@ -1169,25 +1185,25 @@
 
       try {
         if (storagePath) {
-          await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${encodeURIComponent(storagePath)}`, {
+          await fetch(SUPABASE_URL + "/storage/v1/object/" + STORAGE_BUCKET + "/" + encodeURIComponent(storagePath), {
             method: "DELETE",
             headers: {
               apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+              Authorization: "Bearer " + SUPABASE_ANON_KEY
             }
           });
         }
 
-        const delRes = await fetch(`${SUPABASE_URL}/rest/v1/media_items?id=eq.${encodeURIComponent(id)}`, {
+        const delRes = await fetch(SUPABASE_URL + "/rest/v1/media_items?id=eq." + encodeURIComponent(id), {
           method: "DELETE",
           headers: {
             apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            Authorization: "Bearer " + SUPABASE_ANON_KEY
           }
         });
 
         if (!delRes.ok) {
-          throw new Error(`O‘chirishda xato (${delRes.status})`);
+          throw new Error("O‘chirishda xato (" + delRes.status + ")");
         }
 
         await loadCloudMedia();
@@ -1197,7 +1213,7 @@
     }
 
     // Ishga tushirish
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", function () {
       initSnow();
       animateSnow();
       startFireworks();
