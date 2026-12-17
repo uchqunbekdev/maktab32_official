@@ -248,6 +248,7 @@
         <a href="#about-section" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition">🏫 Biz haqimizda</a>
         <a href="#achievements-section" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition">🏆 Yutuqlar</a>
         <a href="#media-section" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">🎬 Videolar</a>
+        <a href="#certificates-section" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">📜 Milliy sertifikat</a>
         <a href="#faq-section" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition">❓ FAQ</a>
         <button id="snow-toggle" onclick="toggleSnow()" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-sky-200 transition cursor-pointer">
           ❄️ Qor: Yoniq
@@ -365,7 +366,7 @@
           <h3 class="text-2xl sm:text-4xl font-extrabold text-white">Faoliyatimiz yo‘nalishlari</h3>
         </div>
         <a href="#media-section" class="px-5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-sky-200 text-sm font-bold self-start md:self-auto transition">
-          Lavhalarni ko‘rish →
+          Videolarni ko‘rish →
         </a>
       </div>
 
@@ -389,37 +390,54 @@
             <span class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center text-xl">⚽</span>
             <h4 class="text-lg font-extrabold text-white">Sport va Madaniyat</h4>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">Sport musobaqalari, bayram tadbirlari va ijodiy chiqishlar — barchasi saytimizning media bo‘limida.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Sport musobaqalari, bayram tadbirlari va ijodiy chiqishlar — barchasi saytimizning video bo‘limida.</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. VIDEO VA MEDIA KARTALAR (Qidiruv + Filtr + Ixcham 4 ustunli panjara) -->
+    <!-- 4. VIDEO VA FOTOLAVHALAR (Faqat qo'yilgan videolar chiqadi) -->
     <section id="media-section" class="space-y-6">
       <div>
         <h3 class="text-2xl sm:text-4xl font-extrabold text-white mb-1">
           Video va Fotolavhalar
         </h3>
         <p class="text-sm sm:text-base text-slate-300">
-          Joylangan barcha lavhalar barchaga ko‘rinadi (to‘liq ekran tugmasi bilan kattalashtirish mumkin)
+          Joylangan videolar barchaga ko‘rinadi (to‘liq ekran tugmasi bilan kattalashtirish mumkin)
         </p>
       </div>
 
-      <!-- Qidiruv va filtr paneli -->
+      <!-- Qidiruv paneli -->
       <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        <input id="media-search" type="text" oninput="renderAllMedia()" placeholder="🔍 Sarlavha yoki izoh bo‘yicha qidirish..."
+        <input id="media-search" type="text" oninput="renderAllVideos()" placeholder="🔍 Video sarlavhasi yoki izohi bo‘yicha qidirish..."
           class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400" />
-        <div class="flex items-center gap-2">
-          <button onclick="setMediaFilter('all')" id="filter-all" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer">Hammasi</button>
-          <button onclick="setMediaFilter('video')" id="filter-video" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm font-bold transition cursor-pointer">🎥 Videolar</button>
-          <button onclick="setMediaFilter('image')" id="filter-image" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm font-bold transition cursor-pointer">🖼️ Rasmlar</button>
-        </div>
       </div>
 
       <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
     </section>
 
-    <!-- 5. KO'P BERILADIGAN SAVOLLAR (FAQ) -->
+    <!-- 5. BIZNING MAKTABDA MILLIY SERTIFIKAT OLGAN O'QUVCHILAR -->
+    <section id="certificates-section" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold mb-2">
+            📜 Faxrli o‘quvchilarimiz
+          </span>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-white">
+            Bizning maktabda milliy sertifikat olgan o‘quvchilar
+          </h3>
+          <p class="text-sm sm:text-base text-slate-300 mt-1">
+            Admin panel orqali o‘quvchi rasmi va sarlavhasini qo‘shishingiz mumkin.
+          </p>
+        </div>
+        <button onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-amber-200 text-xs sm:text-sm font-bold self-start sm:self-auto transition cursor-pointer">
+          ➕ Sertifikat qo‘shish
+        </button>
+      </div>
+
+      <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- 6. KO'P BERILADIGAN SAVOLLAR (FAQ) -->
     <section id="faq-section" class="max-w-4xl mx-auto space-y-6">
       <div class="text-center">
         <span class="inline-block px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-2">
@@ -431,11 +449,11 @@
       <div class="space-y-3">
         <div class="faq-item glass-card rounded-2xl overflow-hidden">
           <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
-            <span>Saytga yangi video yoki rasmni qanday yuklash mumkin?</span>
+            <span>Saytga yangi video yoki milliy sertifikat rasmini qanday qo‘shish mumkin?</span>
             <span class="faq-icon text-2xl text-sky-400 transition-transform">+</span>
           </button>
           <div class="faq-content px-6 text-sm text-slate-300">
-            <p class="pb-4">Yuqoridagi <b>☁️ Admin</b> tugmasini bosib, parolni kiritgach, 100 MB gacha bo‘lgan video yoki rasmni yuklashingiz mumkin.</p>
+            <p class="pb-4">Yuqoridagi <b>☁️ Admin</b> tugmasini bosib, parolni kiritgach, video yoki milliy sertifikat olgan o‘quvchi rasmini sarlavhasi bilan yuklashingiz mumkin.</p>
           </div>
         </div>
 
@@ -463,20 +481,23 @@
 
   </main>
 
-  <!-- ADMIN PANEL MODAL (3232) -->
+  <!-- ADMIN PANEL MODAL -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
     <div class="glass-card rounded-3xl w-full max-w-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xl cursor-pointer">
         ✕
       </button>
 
-      <!-- PAROL QISMI -->
+      <!-- PAROL QISMI (Parol faqat shu yerda ko'rinadi) -->
       <div id="admin-auth-box">
         <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">🔐 Admin Panel</h3>
-        <p class="text-slate-300 text-base sm:text-lg mb-6">
-          Yangi video yoki rasm yuklash va boshqarish uchun parolni kiriting.
+        <p class="text-slate-300 text-base sm:text-lg mb-2">
+          Yangi video yoki milliy sertifikat ma’lumotini yuklash uchun parolni kiriting.
         </p>
-        <input id="admin-pin-input" type="password" placeholder="Parolni kiriting (3232)"
+        <p class="text-xs text-sky-300 font-semibold mb-6">
+          Parol: <span class="px-2 py-0.5 rounded bg-white/10 text-amber-300 font-bold">3232</span>
+        </p>
+        <input id="admin-pin-input" type="password" placeholder="Parolni kiriting"
           onkeydown="if(event.key==='Enter') verifyAdminPin()"
           class="w-full px-5 py-4 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-lg mb-4 focus:outline-none focus:border-sky-400" />
         <button onclick="verifyAdminPin()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-lg cursor-pointer">
@@ -488,27 +509,36 @@
       <!-- YUKLASH VA O'CHIRISH PANELI -->
       <div id="admin-upload-box" class="hidden space-y-8">
         <div>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">☁️ Media Yuklash</h3>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">☁️ Media va Sertifikat Yuklash</h3>
           <p class="text-slate-300 text-sm sm:text-base mb-5">
-            Fayl <code class="text-sky-300">media</code> saqlagichiga yuklanadi va darhol barchaga ko‘rinadi.
+            Bo‘limni tanlang: <b>Video</b> ("Video va Fotolavhalar" bo‘limiga) yoki <b>Milliy sertifikat o‘quvchisi</b> (sertifikat bo‘limiga).
           </p>
 
           <form id="upload-media-form" class="space-y-4">
             <div>
-              <label class="block text-sm font-bold text-slate-200 mb-2">Sarlavha</label>
-              <input id="media-title" type="text" required placeholder='Masalan: 8-"B" sinf: Orol dengizining qurishi'
+              <label class="block text-sm font-bold text-slate-200 mb-2">Qaysi bo‘limga joylansin?</label>
+              <select id="media-category" onchange="handleCategoryChange()"
+                class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400">
+                <option value="video">🎥 Video (Video va Fotolavhalar bo‘limiga)</option>
+                <option value="certificate">📜 Milliy sertifikat olgan o‘quvchi (Rasm + Sarlavha)</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="title-label" class="block text-sm font-bold text-slate-200 mb-2">Sarlavha</label>
+              <input id="media-title" type="text" required placeholder='Masalan: 8-"B" sinf: Bayram tabrigi'
                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-200 mb-2">Qisqa izoh</label>
-              <textarea id="media-desc" rows="2" placeholder="Video yoki rasm haqida qisqacha izoh..."
+              <label class="block text-sm font-bold text-slate-200 mb-2">Qisqa izoh (ixtiyoriy)</label>
+              <textarea id="media-desc" rows="2" placeholder="Masalan: Matematika fanidan A+ daraja..."
                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400"></textarea>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-200 mb-2">Video yoki rasm faylini tanlang (100 MB gacha)</label>
-              <input id="media-file" type="file" accept="video/*,image/*" required
+              <label id="file-label" class="block text-sm font-bold text-slate-200 mb-2">Video faylini tanlang (100 MB gacha)</label>
+              <input id="media-file" type="file" accept="video/*" required
                 class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/15 text-slate-200 text-sm file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-sky-500 file:text-white file:font-bold hover:file:bg-sky-400 cursor-pointer" />
             </div>
 
@@ -539,7 +569,7 @@
             <span id="admin-items-count" class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-slate-200">0 ta</span>
           </div>
           <p class="text-sm text-slate-300 mb-4">
-            Keraksiz video yoki rasmni tanlab o‘chirsangiz, saytdan ham, saqlagichdan ham o‘chiriladi.
+            Keraksiz video yoki sertifikat kartasini o‘chirsangiz, saytdan ham, bazadan ham o‘chiriladi.
           </p>
           <div id="admin-delete-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
         </div>
@@ -583,7 +613,26 @@
 
     let isAdminUnlocked = false;
     let cloudItems = [];
-    let currentFilter = "all";
+
+    function handleCategoryChange() {
+      const cat = document.getElementById("media-category").value;
+      const fileInput = document.getElementById("media-file");
+      const fileLabel = document.getElementById("file-label");
+      const titleInput = document.getElementById("media-title");
+      const titleLabel = document.getElementById("title-label");
+
+      if (cat === "certificate") {
+        fileInput.accept = "image/*";
+        fileLabel.textContent = "O‘quvchi yoki sertifikat rasmini tanlang";
+        titleLabel.textContent = "O‘quvchi ismi va sertifikat sarlavhasi";
+        titleInput.placeholder = "Masalan: Aliyev Vali — Ingliz tili (C1)";
+      } else {
+        fileInput.accept = "video/*";
+        fileLabel.textContent = "Video faylini tanlang (100 MB gacha)";
+        titleLabel.textContent = "Video sarlavhasi";
+        titleInput.placeholder = 'Masalan: 8-"B" sinf: Bayram tabrigi';
+      }
+    }
 
     // Scroll Progress Bar
     window.addEventListener("scroll", () => {
@@ -615,20 +664,6 @@
     // FAQ akkordeon
     function toggleFaq(btn) {
       btn.parentElement.classList.toggle("open");
-    }
-
-    // Media filtr
-    function setMediaFilter(type) {
-      currentFilter = type;
-      ["all", "video", "image"].forEach((k) => {
-        const el = document.getElementById(`filter-${k}`);
-        if (k === type) {
-          el.className = "px-4 py-2 rounded-xl bg-sky-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer";
-        } else {
-          el.className = "px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm font-bold transition cursor-pointer";
-        }
-      });
-      renderAllMedia();
     }
 
     // Sichqoncha nuri & Sparkle
@@ -731,7 +766,7 @@
         document.getElementById("admin-auth-box").classList.add("hidden");
         document.getElementById("admin-upload-box").classList.remove("hidden");
         renderAdminDeletePanel();
-        renderAllMedia();
+        renderAllSections();
       } else {
         errEl.textContent = "Parol noto‘g‘ri! Qayta urinib ko‘ring.";
         errEl.classList.remove("hidden");
@@ -801,6 +836,7 @@
 
     document.getElementById("upload-media-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const category = document.getElementById("media-category").value;
       const title = document.getElementById("media-title").value.trim();
       const desc = document.getElementById("media-desc").value.trim();
       const file = document.getElementById("media-file").files[0];
@@ -810,13 +846,19 @@
         setUploadStatus("⚠️ Sarlavha va faylni tanlang.", "error");
         return;
       }
+
+      if (category === "certificate" && !file.type.startsWith("image/")) {
+        setUploadStatus("⚠️ Milliy sertifikat bo‘limi uchun rasm fayl tanlang.", "error");
+        return;
+      }
+
       const fileSizeMb = file.size / (1024 * 1024);
       if (fileSizeMb > MAX_FILE_SIZE_MB) {
         setUploadStatus(`⚠️ Fayl hajmi ${MAX_FILE_SIZE_MB} MB dan oshmasligi kerak (${fileSizeMb.toFixed(1)} MB).`, "error");
         return;
       }
 
-      const mediaType = file.type.startsWith("image/") ? "image" : "video";
+      const mediaType = category === "certificate" ? "certificate" : "video";
       const storagePath = `${Date.now()}_${sanitizeFileName(file.name || "media_file")}`;
 
       btn.disabled = true;
@@ -840,7 +882,7 @@
           },
           body: JSON.stringify({
             title: title,
-            description: desc || "32-maktab media lavhasi",
+            description: desc || (mediaType === "certificate" ? "Milliy sertifikat sohibi" : "32-maktab videolavhasi"),
             media_type: mediaType,
             file_url: publicUrl,
             storage_path: storagePath
@@ -851,6 +893,7 @@
 
         setUploadStatus(`✅ <b>Muvaffaqiyatli yuklandi!</b>`, "success");
         document.getElementById("upload-media-form").reset();
+        handleCategoryChange();
         await loadCloudMedia();
 
         setTimeout(() => {
@@ -876,7 +919,7 @@
         const data = await res.json();
         cloudItems = (data || []).map((row) => ({
           id: row.id,
-          type: row.media_type === "image" ? "image" : "video",
+          type: row.media_type === "certificate" ? "certificate" : "video",
           title: row.title,
           desc: row.description || "",
           src: row.file_url,
@@ -885,7 +928,7 @@
       } catch (err) {
         console.error(err);
       }
-      renderAllMedia();
+      renderAllSections();
       if (isAdminUnlocked) renderAdminDeletePanel();
     }
 
@@ -905,7 +948,7 @@
         row.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">${item.type === "certificate" ? "📜 Sertifikat" : "🎥 Video"}</span>
             </div>
             <p class="text-sm font-bold text-white truncate">${item.title}</p>
           </div>
@@ -944,54 +987,47 @@
       el.replaceWith(box);
     }
 
-    function renderAllMedia() {
+    function renderAllVideos() {
       const grid = document.getElementById("media-grid");
       const query = (document.getElementById("media-search")?.value || "").toLowerCase().trim();
       grid.innerHTML = "";
 
-      const filtered = cloudItems.filter((item) => {
-        const matchType = currentFilter === "all" || item.type === currentFilter;
+      const videos = cloudItems.filter((item) => {
+        const isVid = item.type === "video";
         const matchText = !query || item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
-        return matchType && matchText;
+        return isVid && matchText;
       });
 
-      if (filtered.length === 0) {
+      if (videos.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full glass-card rounded-3xl p-10 text-center">
             <span class="text-5xl block mb-3">🎬</span>
-            <h4 class="text-xl font-extrabold text-white mb-2">Mos lavhalar topilmadi</h4>
-            <p class="text-sm text-slate-300">Yuqoridagi <b>☁️ Admin</b> tugmasi (parol: <code class="text-sky-300">3232</code>) orqali yangi media yuklang.</p>
+            <h4 class="text-xl font-extrabold text-white mb-2">Hozircha videolar yo‘q</h4>
+            <p class="text-sm text-slate-300">Yuqoridagi <b>☁️ Admin</b> tugmasi orqali yangi video yuklang.</p>
           </div>
         `;
         return;
       }
 
-      filtered.forEach((item) => {
+      videos.forEach((item) => {
         const card = document.createElement("article");
         card.className = "glass-card tilt-card rounded-2xl overflow-hidden flex flex-col";
-
-        const mediaHtml =
-          item.type === "image"
-            ? `<div class="w-full h-36 sm:h-40 bg-slate-950 overflow-hidden">
-                 <img src="${item.src}" alt="${item.title}" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
-               </div>`
-            : `<div class="w-full h-36 sm:h-40 bg-black overflow-hidden">
-                 <video controls playsinline preload="metadata" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-full object-contain bg-black">
-                   <source src="${item.src}" type="video/mp4">
-                 </video>
-               </div>`;
 
         const deleteBtn = isAdminUnlocked
           ? `<button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')" class="px-2 py-0.5 rounded-md bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-[11px] font-bold cursor-pointer">🗑️</button>`
           : "";
 
         card.innerHTML = `
-          ${mediaHtml}
+          <div class="w-full h-36 sm:h-40 bg-black overflow-hidden">
+            <video controls playsinline preload="metadata" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-full object-contain bg-black">
+              <source src="${item.src}" type="video/mp4">
+            </video>
+          </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1.5 mb-2">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-bold">
-                  ${item.type === "image" ? "🖼️ Rasm" : "🎥 Video"}
+                  🎥 Video
                 </span>
                 ${deleteBtn}
               </div>
@@ -1005,7 +1041,59 @@
       attachTiltEffects();
     }
 
-    renderAllMedia();
+    function renderCertificates() {
+      const grid = document.getElementById("certificates-grid");
+      grid.innerHTML = "";
+
+      const certs = cloudItems.filter((item) => item.type === "certificate");
+
+      if (certs.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-3xl p-10 text-center">
+            <span class="text-5xl block mb-3">📜</span>
+            <h4 class="text-xl font-extrabold text-white mb-2">Hozircha milliy sertifikat o‘quvchilari qo‘shilmagan</h4>
+            <p class="text-sm text-slate-300"><b>☁️ Admin</b> paneliga kirib, bo‘limni <b>Milliy sertifikat olgan o‘quvchi</b>ga o‘zgartiring va rasm + sarlavha yuklang.</p>
+          </div>
+        `;
+        return;
+      }
+
+      certs.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "glass-card tilt-card rounded-2xl overflow-hidden flex flex-col";
+
+        const deleteBtn = isAdminUnlocked
+          ? `<button onclick="deleteMediaItem('${item.id}', '${item.storagePath || ""}')" class="px-2 py-0.5 rounded-md bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-[11px] font-bold cursor-pointer">🗑️</button>`
+          : "";
+
+        card.innerHTML = `
+          <div class="w-full h-44 bg-slate-950 overflow-hidden">
+            <img src="${item.src}" alt="${item.title}" onerror="handleMediaError(this, '${item.title.replace(/'/g, "")}')" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">
+                  📜 Milliy sertifikat
+                </span>
+                ${deleteBtn}
+              </div>
+              <h4 class="text-base font-extrabold text-white mb-1 leading-snug line-clamp-2">${item.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">${item.desc}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      attachTiltEffects();
+    }
+
+    function renderAllSections() {
+      renderAllVideos();
+      renderCertificates();
+    }
+
+    renderAllSections();
     loadCloudMedia();
 
     // QOR EFFEKTI
