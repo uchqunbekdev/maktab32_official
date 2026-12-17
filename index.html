@@ -202,7 +202,7 @@
       <p class="text-lg sm:text-2xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
         32-maktabning yangilangan, yirik va effektlarga boy rasmiy portaliga marhamat!
       </p>
-      <button onclick="enterSite()" class="glow-btn px-12 py-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xl md:text-2xl shadow-2xl shadow-sky-500/40 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+      <button type="button" onclick="enterSite()" class="glow-btn px-12 py-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xl md:text-2xl shadow-2xl shadow-sky-500/40 transition transform hover:scale-105 active:scale-95 cursor-pointer">
         Saytga kirish ✨
       </button>
     </div>
@@ -250,13 +250,13 @@
         <a href="#media-section" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">🎬 Videolar</a>
         <a href="#certificates-section" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">📜 Milliy sertifikat</a>
         <a href="#faq-section" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition">❓ FAQ</a>
-        <button id="snow-toggle" onclick="toggleSnow()" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-sky-200 transition cursor-pointer">
+        <button id="snow-toggle" type="button" onclick="toggleSnow()" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-sky-200 transition cursor-pointer">
           ❄️ Qor: Yoniq
         </button>
-        <button onclick="replayIntro()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-amber-200 transition cursor-pointer">
+        <button type="button" onclick="replayIntro()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-amber-200 transition cursor-pointer">
           🎆 Salyut
         </button>
-        <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 transition cursor-pointer">
+        <button type="button" onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 transition cursor-pointer">
           ☁️ Admin
         </button>
       </nav>
@@ -395,7 +395,7 @@
       </div>
     </section>
 
-    <!-- 4. VIDEO VA FOTOLAVHALAR (Faqat qo'yilgan videolar chiqadi) -->
+    <!-- 4. VIDEO VA FOTOLAVHALAR -->
     <section id="media-section" class="space-y-6">
       <div>
         <h3 class="text-2xl sm:text-4xl font-extrabold text-white mb-1">
@@ -429,7 +429,7 @@
             Admin panel orqali o‘quvchi rasmi va sarlavhasini qo‘shishingiz mumkin.
           </p>
         </div>
-        <button onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-amber-200 text-xs sm:text-sm font-bold self-start sm:self-auto transition cursor-pointer">
+        <button type="button" onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-amber-200 text-xs sm:text-sm font-bold self-start sm:self-auto transition cursor-pointer">
           ➕ Sertifikat qo‘shish
         </button>
       </div>
@@ -448,7 +448,7 @@
 
       <div class="space-y-3">
         <div class="faq-item glass-card rounded-2xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
             <span>Saytga yangi video yoki milliy sertifikat rasmini qanday qo‘shish mumkin?</span>
             <span class="faq-icon text-2xl text-sky-400 transition-transform">+</span>
           </button>
@@ -458,7 +458,7 @@
         </div>
 
         <div class="faq-item glass-card rounded-2xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
             <span>Yuklangan videolarni telefondan ham ko‘rsa bo‘ladimi?</span>
             <span class="faq-icon text-2xl text-sky-400 transition-transform">+</span>
           </button>
@@ -468,7 +468,7 @@
         </div>
 
         <div class="faq-item glass-card rounded-2xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-white cursor-pointer">
             <span>Maktabning rasmiy Telegram va Instagram sahifalari qaysi?</span>
             <span class="faq-icon text-2xl text-sky-400 transition-transform">+</span>
           </button>
@@ -484,11 +484,11 @@
   <!-- ADMIN PANEL MODAL -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
     <div class="glass-card rounded-3xl w-full max-w-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
-      <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xl cursor-pointer">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xl cursor-pointer">
         ✕
       </button>
 
-      <!-- PAROL QISMI (Parol faqat shu yerda ko'rinadi) -->
+      <!-- PAROL QISMI -->
       <div id="admin-auth-box">
         <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">🔐 Admin Panel</h3>
         <p class="text-slate-300 text-base sm:text-lg mb-2">
@@ -498,9 +498,9 @@
           Parol: <span class="px-2 py-0.5 rounded bg-white/10 text-amber-300 font-bold">3232</span>
         </p>
         <input id="admin-pin-input" type="password" placeholder="Parolni kiriting"
-          onkeydown="if(event.key==='Enter') verifyAdminPin()"
+          onkeydown="if(event.key==='Enter'){ event.preventDefault(); verifyAdminPin(); }"
           class="w-full px-5 py-4 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-lg mb-4 focus:outline-none focus:border-sky-400" />
-        <button onclick="verifyAdminPin()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-lg cursor-pointer">
+        <button type="button" onclick="verifyAdminPin()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-lg cursor-pointer">
           Kirish
         </button>
         <p id="pin-error-msg" class="text-rose-400 font-semibold mt-3 hidden"></p>
@@ -516,7 +516,7 @@
 
           <form id="upload-media-form" class="space-y-4">
             <div>
-              <label class="block text-sm font-bold text-slate-200 mb-2">Qaysi bo‘limga joylansin?</label>
+              <label for="media-category" class="block text-sm font-bold text-slate-200 mb-2">Qaysi bo‘limga joylansin?</label>
               <select id="media-category" onchange="handleCategoryChange()"
                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400">
                 <option value="video">🎥 Video (Video va Fotolavhalar bo‘limiga)</option>
@@ -525,19 +525,19 @@
             </div>
 
             <div>
-              <label id="title-label" class="block text-sm font-bold text-slate-200 mb-2">Sarlavha</label>
+              <label id="title-label" for="media-title" class="block text-sm font-bold text-slate-200 mb-2">Sarlavha</label>
               <input id="media-title" type="text" required placeholder='Masalan: 8-"B" sinf: Bayram tabrigi'
                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400" />
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-slate-200 mb-2">Qisqa izoh (ixtiyoriy)</label>
+              <label for="media-desc" class="block text-sm font-bold text-slate-200 mb-2">Qisqa izoh (ixtiyoriy)</label>
               <textarea id="media-desc" rows="2" placeholder="Masalan: Matematika fanidan A+ daraja..."
                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-white/15 text-white text-base focus:outline-none focus:border-sky-400"></textarea>
             </div>
 
             <div>
-              <label id="file-label" class="block text-sm font-bold text-slate-200 mb-2">Video faylini tanlang (100 MB gacha)</label>
+              <label id="file-label" for="media-file" class="block text-sm font-bold text-slate-200 mb-2">Video faylini tanlang (100 MB gacha)</label>
               <input id="media-file" type="file" accept="video/*" required
                 class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/15 text-slate-200 text-sm file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-sky-500 file:text-white file:font-bold hover:file:bg-sky-400 cursor-pointer" />
             </div>
@@ -688,12 +688,20 @@
     // Kirish ekrani va Salyut
     function enterSite() {
       const overlay = document.getElementById("intro-overlay");
-      if (overlay) overlay.classList.add("hidden-intro");
+      if (overlay) {
+        overlay.classList.add("hidden-intro");
+        overlay.style.display = "none";
+      }
     }
 
     function replayIntro() {
       const overlay = document.getElementById("intro-overlay");
-      if (overlay) overlay.classList.remove("hidden-intro");
+      if (overlay) {
+        overlay.style.display = "flex";
+        requestAnimationFrame(() => {
+          overlay.classList.remove("hidden-intro");
+        });
+      }
       startFireworks();
     }
 
@@ -701,6 +709,7 @@
     const fwCtx = fwCanvas ? fwCanvas.getContext("2d") : null;
     let particles = [];
     let fwRunning = false;
+    let burstTimer = null;
 
     function resizeFireworks() {
       if (!fwCanvas) return;
@@ -708,15 +717,23 @@
       fwCanvas.height = window.innerHeight;
     }
 
-    function spawnBurst() {
+    function spawnBurst(side = "random") {
       if (!fwCanvas) return;
-      const x = Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
-      const y = Math.random() * fwCanvas.height * 0.5 + fwCanvas.height * 0.1;
+      let x;
+      if (side === "left") {
+        x = fwCanvas.width * (0.12 + Math.random() * 0.22);
+      } else if (side === "right") {
+        x = fwCanvas.width * (0.66 + Math.random() * 0.22);
+      } else {
+        x = fwCanvas.width * (0.15 + Math.random() * 0.7);
+      }
+      const y = fwCanvas.height * (0.14 + Math.random() * 0.36);
       const colors = ["#fde047", "#38bdf8", "#f472b6", "#34d399", "#a78bfa", "#fb7185"];
       const color = colors[Math.floor(Math.random() * colors.length)];
-      for (let i = 0; i < 36; i++) {
-        const angle = (Math.PI * 2 * i) / 36;
-        const speed = Math.random() * 4.5 + 1.5;
+
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42;
+        const speed = Math.random() * 4.8 + 1.6;
         particles.push({
           x,
           y,
@@ -732,20 +749,23 @@
       if (!fwCtx || !fwCanvas) return;
       fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
       particles = particles.filter((p) => p.alpha > 0.02);
+
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.05;
-        p.alpha -= 0.016;
+        p.vy += 0.055;
+        p.alpha -= 0.015;
         fwCtx.save();
         fwCtx.globalAlpha = Math.max(0, p.alpha);
         fwCtx.fillStyle = p.color;
         fwCtx.beginPath();
-        fwCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        fwCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
         fwCtx.fill();
         fwCtx.restore();
       }
-      if (particles.length > 0 || !document.getElementById("intro-overlay")?.classList.contains("hidden-intro")) {
+
+      const overlayVisible = document.getElementById("intro-overlay")?.style.display !== "none";
+      if (particles.length > 0 || overlayVisible) {
         requestAnimationFrame(drawFireworks);
       } else {
         fwRunning = false;
@@ -754,8 +774,21 @@
 
     function startFireworks() {
       resizeFireworks();
-      spawnBurst();
-      spawnBurst();
+      spawnBurst("left");
+      spawnBurst("right");
+
+      if (burstTimer) clearInterval(burstTimer);
+      let count = 0;
+      burstTimer = setInterval(() => {
+        count += 1;
+        spawnBurst("left");
+        spawnBurst("right");
+        if (count >= 4) {
+          clearInterval(burstTimer);
+          burstTimer = null;
+        }
+      }, 650);
+
       if (!fwRunning) {
         fwRunning = true;
         drawFireworks();
@@ -998,7 +1031,7 @@
                 <span class="text-xs font-bold text-sky-300">${badge}</span>
                 <p class="text-sm font-bold text-white truncate">${escapeHtml(item.title || "Nomsiz")}</p>
               </div>
-              <button onclick="deleteCloudItem('${escapeHtml(item.id)}', '${escapeHtml(item.storage_path || "")}')"
+              <button type="button" onclick="deleteCloudItem('${escapeHtml(item.id)}', '${escapeHtml(item.storage_path || "")}')"
                 class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/40 text-rose-200 text-xs font-bold shrink-0 cursor-pointer">
                 O‘chirish
               </button>
