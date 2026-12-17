@@ -187,6 +187,7 @@
             <!-- SAYTGA KIRISH TUGMASI -->
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
+                    type="button"
                     id="enter-site-btn"
                     onclick="enterMainSite()"
                     class="group relative inline-flex items-center justify-center gap-3 px-9 py-4 sm:px-11 sm:py-5 rounded-2xl bg-gradient-to-r from-gold-400 via-amber-400 to-gold-500 text-navy-950 font-extrabold text-base sm:text-xl tracking-wide shadow-2xl animate-pulse-glow hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
@@ -1174,24 +1175,46 @@
         }
 
         function enterMainSite() {
-            const splash = document.getElementById('splash-screen');
-            if (!splash) return;
-            if (typeof window.triggerCelebrationBurst === 'function') {
-                window.triggerCelebrationBurst();
+            try {
+                const splash = document.getElementById('splash-screen');
+                if (!splash) return;
+                if (typeof window.triggerCelebrationBurst === 'function') {
+                    try { window.triggerCelebrationBurst(); } catch (e) {}
+                }
+                splash.style.opacity = '0';
+                splash.style.transform = 'scale(1.04)';
+                splash.style.pointerEvents = 'none';
+                splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    splash.classList.add('hidden');
+                    try { animateCounters(); } catch (e) {}
+                }, 350);
+            } catch (err) {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.style.display = 'none';
+                    splash.classList.add('hidden');
+                }
             }
-            splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
-            setTimeout(() => {
-                splash.classList.add('hidden');
-                animateCounters();
-            }, 450);
         }
 
         function showSplashAgain() {
-            const splash = document.getElementById('splash-screen');
-            if (!splash) return;
-            splash.classList.remove('hidden', 'opacity-0', 'scale-105', 'pointer-events-none');
-            if (typeof window.triggerCelebrationBurst === 'function') {
-                window.triggerCelebrationBurst();
+            try {
+                const splash = document.getElementById('splash-screen');
+                if (!splash) return;
+                splash.style.display = 'flex';
+                splash.classList.remove('hidden', 'pointer-events-none');
+                requestAnimationFrame(() => {
+                    splash.style.opacity = '1';
+                    splash.style.transform = 'scale(1)';
+                    splash.classList.remove('opacity-0', 'scale-105');
+                });
+                if (typeof window.triggerCelebrationBurst === 'function') {
+                    try { window.triggerCelebrationBurst(); } catch (e) {}
+                }
+            } catch (err) {
+                console.error(err);
             }
         }
 
@@ -1968,9 +1991,16 @@
 
         // ---------- INIT ON LOAD ----------
         window.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-            initSplashCanvas();
-            initCloudSync();
+            const enterBtn = document.getElementById('enter-site-btn');
+            if (enterBtn) {
+                enterBtn.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    enterMainSite();
+                });
+            }
+            try { renderAll(); } catch (e) { console.error(e); }
+            try { initSplashCanvas(); } catch (e) { console.error(e); }
+            try { initCloudSync(); } catch (e) { console.error(e); }
         });
     </script>
 </body>
