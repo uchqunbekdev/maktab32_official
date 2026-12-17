@@ -96,12 +96,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #intro-overlay.hidden-intro {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      display: none;
     }
 
     .intro-glow-text {
@@ -202,7 +203,7 @@
       <p class="text-lg sm:text-2xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
         32-maktabning yangilangan, yirik va effektlarga boy rasmiy portaliga marhamat!
       </p>
-      <button type="button" onclick="enterSite()" class="glow-btn px-12 py-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xl md:text-2xl shadow-2xl shadow-sky-500/40 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+      <button id="enter-site-btn" type="button" onclick="enterSite()" class="glow-btn px-12 py-5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xl md:text-2xl shadow-2xl shadow-sky-500/40 transition transform hover:scale-105 active:scale-95 cursor-pointer">
         Saytga kirish ✨
       </button>
     </div>
@@ -602,9 +603,6 @@
   </footer>
 
   <script>
-    // =========================================================
-    // BAZA VA SAQLAGICH SOZLAMALARI
-    // =========================================================
     const SUPABASE_URL = "https://sxkwbxtkelncvpvshgya.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_-veC2brNiBGH4SkK1_0vlA_XDyYtwo7";
     const STORAGE_BUCKET = "media";
@@ -623,6 +621,33 @@
         .replace(/"/g, """)
         .replace(/'/g, "'");
     }
+
+    function enterSite() {
+      const overlay = document.getElementById("intro-overlay");
+      if (overlay) {
+        overlay.classList.add("hidden-intro");
+        overlay.style.display = "none";
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function replayIntro() {
+      const overlay = document.getElementById("intro-overlay");
+      if (overlay) {
+        overlay.style.display = "flex";
+        requestAnimationFrame(function () {
+          overlay.classList.remove("hidden-intro");
+        });
+      }
+      startFireworks();
+    }
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("#enter-site-btn") : null;
+      if (btn) {
+        enterSite();
+      }
+    });
 
     function handleCategoryChange() {
       const cat = document.getElementById("media-category").value;
@@ -644,7 +669,6 @@
       }
     }
 
-    // Scroll Progress Bar
     window.addEventListener("scroll", function () {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -653,7 +677,6 @@
       if (bar) bar.style.width = pct + "%";
     });
 
-    // Sichqoncha nuri
     const cursorGlow = document.getElementById("cursor-glow");
     window.addEventListener("mousemove", function (e) {
       if (!cursorGlow) return;
@@ -661,7 +684,6 @@
       cursorGlow.style.top = e.clientY + "px";
     });
 
-    // 2027-yil Countdown taymeri
     function updateCountdown() {
       const target = new Date("2027-01-01T00:00:00+05:00").getTime();
       const now = Date.now();
@@ -684,26 +706,6 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
-
-    // Kirish ekrani va Salyut
-    function enterSite() {
-      const overlay = document.getElementById("intro-overlay");
-      if (overlay) {
-        overlay.classList.add("hidden-intro");
-        overlay.style.display = "none";
-      }
-    }
-
-    function replayIntro() {
-      const overlay = document.getElementById("intro-overlay");
-      if (overlay) {
-        overlay.style.display = "flex";
-        requestAnimationFrame(function () {
-          overlay.classList.remove("hidden-intro");
-        });
-      }
-      startFireworks();
-    }
 
     const fwCanvas = document.getElementById("fireworks-canvas");
     const fwCtx = fwCanvas ? fwCanvas.getContext("2d") : null;
@@ -799,7 +801,6 @@
       }
     }
 
-    // Qor yog'ishi
     const snowCanvas = document.getElementById("snow-canvas");
     const snowCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
     let snowflakes = [];
@@ -856,13 +857,11 @@
       resizeFireworks();
     });
 
-    // FAQ
     function toggleFaq(btn) {
       const item = btn.closest(".faq-item");
       if (item) item.classList.toggle("open");
     }
 
-    // Admin modal
     function openAdminModal() {
       const modal = document.getElementById("admin-modal");
       if (!modal) return;
@@ -903,9 +902,6 @@
       }
     }
 
-    // =========================================================
-    // SUPABASE BAZADAN O'QISH VA CHIZISH
-    // =========================================================
     async function loadCloudMedia() {
       const grid = document.getElementById("media-grid");
       if (grid && cloudItems.length === 0) {
@@ -1051,9 +1047,6 @@
         .join("");
     }
 
-    // =========================================================
-    // YUKLASH VA O'CHIRISH
-    // =========================================================
     function uploadFileWithProgress(path, file, onProgress) {
       return new Promise(function (resolve, reject) {
         const xhr = new XMLHttpRequest();
@@ -1212,7 +1205,6 @@
       }
     }
 
-    // Ishga tushirish
     document.addEventListener("DOMContentLoaded", function () {
       initSnow();
       animateSnow();
