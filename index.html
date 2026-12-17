@@ -189,7 +189,7 @@
                 <button
                     type="button"
                     id="enter-site-btn"
-                    onclick="enterMainSite()"
+                    onclick="window.enterMainSite && window.enterMainSite()"
                     class="group relative inline-flex items-center justify-center gap-3 px-9 py-4 sm:px-11 sm:py-5 rounded-2xl bg-gradient-to-r from-gold-400 via-amber-400 to-gold-500 text-navy-950 font-extrabold text-base sm:text-xl tracking-wide shadow-2xl animate-pulse-glow hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
                 >
                     <i class="fa-solid fa-door-open text-xl transition-transform duration-300 group-hover:translate-x-1"></i>
@@ -1181,19 +1181,19 @@
                 if (typeof window.triggerCelebrationBurst === 'function') {
                     try { window.triggerCelebrationBurst(); } catch (e) {}
                 }
-                splash.style.opacity = '0';
-                splash.style.transform = 'scale(1.04)';
-                splash.style.pointerEvents = 'none';
+                splash.style.setProperty('opacity', '0', 'important');
+                splash.style.setProperty('transform', 'scale(1.04)', 'important');
+                splash.style.setProperty('pointer-events', 'none', 'important');
                 splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
                 setTimeout(() => {
-                    splash.style.display = 'none';
+                    splash.style.setProperty('display', 'none', 'important');
                     splash.classList.add('hidden');
                     try { animateCounters(); } catch (e) {}
-                }, 350);
+                }, 200);
             } catch (err) {
                 const splash = document.getElementById('splash-screen');
                 if (splash) {
-                    splash.style.display = 'none';
+                    splash.style.setProperty('display', 'none', 'important');
                     splash.classList.add('hidden');
                 }
             }
@@ -1990,9 +1990,10 @@
         });
 
         // ---------- INIT ON LOAD ----------
-        window.addEventListener('DOMContentLoaded', () => {
+        function initPortalApp() {
             const enterBtn = document.getElementById('enter-site-btn');
-            if (enterBtn) {
+            if (enterBtn && !enterBtn.dataset.bound) {
+                enterBtn.dataset.bound = "1";
                 enterBtn.addEventListener('click', (ev) => {
                     ev.preventDefault();
                     enterMainSite();
@@ -2001,7 +2002,13 @@
             try { renderAll(); } catch (e) { console.error(e); }
             try { initSplashCanvas(); } catch (e) { console.error(e); }
             try { initCloudSync(); } catch (e) { console.error(e); }
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initPortalApp, { once: true });
+        } else {
+            initPortalApp();
+        }
     </script>
 </body>
 </html>
